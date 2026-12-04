@@ -130,7 +130,7 @@ const DAILY_POOL=[
 {type:'relations',title:'پل‌های دیپلماسی',desc:'با ۲ کشور رابطهٔ دوستانه ایجاد کن.',target:2,reward:{gold:180,knowledge:25},difficulty:'متوسط'},
 {type:'turns',title:'پیشروی راهبردی',desc:'۳ دور شبیه‌سازی را کامل کن.',target:3,reward:{gold:200,energy:50},difficulty:'آسان'},
 {type:'wealth',title:'ذخیرهٔ ملی',desc:'ذخیرهٔ طلا را به ۱۸۰۰ برسان.',target:1800,reward:{materials:45,knowledge:20},difficulty:'متوسط'},
-{type:'training',title:'آمادگی سازمانی',desc:'آمادگی نیروها را به ۸۰ برسان.',target:80,reward:{gold:190,food:100},difficulty:'متوسط'},
+{type:'training',title:'آمادگی سازمانی',desc:'آمادگی سازمانی را به ۸۰ برسان.',target:80,reward:{gold:190,food:100},difficulty:'متوسط'},
 {type:'trade',title:'شبکهٔ بازرگانی',desc:'یک توافق تجاری موفق ثبت کن.',target:1,reward:{gold:260,budget:120},difficulty:'سخت'},
 {type:'tech',title:'افق فناوری',desc:'مجموع شاخص فناوری کشور را ۳ واحد افزایش بده.',target:3,reward:{knowledge:60,gold:160},difficulty:'سخت'}
 ];
@@ -142,11 +142,11 @@ const INFRA=[
 {id:'trade',name:'شبکهٔ بازرگانی',desc:'تقویت درآمد و روابط اقتصادی خارجی',base:230,materials:24,icon:'chart'}
 ];
 const TECH=[
-{id:'ground',name:'سامانه‌های زمینی',desc:'ارتقای شاخص آمادگی و سازماندهی زمینی',base:55,icon:'shield'},
-{id:'air',name:'سامانه‌های هوایی',desc:'افزایش شاخص پشتیبانی و پوشش هوایی',base:65,icon:'globe'},
-{id:'naval',name:'ناوگان دریایی',desc:'افزایش ظرفیت بازرگانی و حضور دریایی',base:60,icon:'target'},
-{id:'defense',name:'شبکهٔ دفاعی',desc:'افزایش تاب‌آوری و قدرت بازدارندگی',base:58,icon:'shield'},
-{id:'strategic',name:'فناوری راهبردی',desc:'افزایش دانش، نفوذ و امتیاز قدرت کل',base:75,icon:'flask'}
+{id:'transport',name:'شبکهٔ حمل‌ونقل زمینی',desc:'ارتقای جاده‌ها، ترابری عمومی و پیوند بازارها',base:55,icon:'bank'},
+{id:'aviation',name:'هوانوردی غیرنظامی',desc:'گسترش پیوندهای تجاری هوایی و خدمات امدادی',base:65,icon:'globe'},
+{id:'maritime',name:'تجارت و بنادر دریایی',desc:'افزایش ظرفیت بازرگانی، بندرها و مسیرهای تجاری',base:60,icon:'chart'},
+{id:'resilience',name:'تاب‌آوری زیرساخت',desc:'افزایش پایداری شبکه‌های حیاتی در زمان بحران',base:58,icon:'shield'},
+{id:'digital',name:'فناوری دیجیتال و پژوهش',desc:'افزایش دانش، بهره‌وری و نفوذ علمی کشور',base:75,icon:'flask'}
 ];
 const DAY_REWARDS=[
 {label:'ذخیرهٔ طلا',desc:'۳۰۰ طلا',r:{gold:300}},
@@ -180,7 +180,7 @@ function freshState(id){
 const base=countrySeed.find(c=>c.id===id)||countrySeed[0],r=rng(hash(id+todayKey()+String(Date.now())));
 const countries=countrySeed.map(c=>({...c,level:1,infra:Math.max(1,c.industry-2),techLevel:Math.max(1,Math.round(c.tech/32)),stability:c.stability,economy:c.eco,readiness:clamp(46+Math.round(r()*22),0,100),alliances:[],trade:false,aiMood:Math.round(r()*30)}));
 const relations={};countries.forEach(c=>{if(c.id!==id)relations[c.id]=Math.round((r()*42)-18)});
-const n={id:'WD-'+Math.random().toString(36).slice(2,9).toUpperCase(),version:1,createdAt:Date.now(),lastSavedAt:Date.now(),countryId:id,turn:1,year:2026,level:1,xp:0,score:0,resources:{gold:Math.round(750+base.eco*7),budget:Math.round(380+base.eco*4),food:Math.round(420+base.pop*3),energy:Math.round(320+base.industry*13),materials:Math.round(230+base.industry*10),knowledge:Math.round(80+base.tech*.9)},nation:{population:base.pop,stability:base.stability,technology:Math.round(base.tech/10),readiness:58,influence:35,industry:base.industry},infra:{industry:2,agriculture:2,energy:2,education:1,trade:1},tech:{ground:1,air:1,naval:1,defense:1,strategic:1},units:{ground:2,air:1,naval:1,readiness:58,capacity:5},countries,relations,alliances:[],tradePartners:[],missions:[],missionDate:'',missionStats:{income:0,infra:0,research:0,turns:1,trade:0,training:0},streak:0,lastLoginDate:'',lastClaimDate:'',weekly:{key:'',progress:0,claimed:false},unlocked:[],events:[],history:[],settings:{music:true,sfx:true,volume:35,quality:'high',reduced:false,language:'fa',speed:1,auto:false},log:[],pendingEvent:null,selectedCountry:id};
+const n={id:'WD-'+Math.random().toString(36).slice(2,9).toUpperCase(),version:1,createdAt:Date.now(),lastSavedAt:Date.now(),countryId:id,turn:1,year:2026,level:1,xp:0,score:0,resources:{gold:Math.round(750+base.eco*7),budget:Math.round(380+base.eco*4),food:Math.round(420+base.pop*3),energy:Math.round(320+base.industry*13),materials:Math.round(230+base.industry*10),knowledge:Math.round(80+base.tech*.9)},nation:{population:base.pop,stability:base.stability,technology:Math.round(base.tech/10),readiness:58,influence:35,industry:base.industry},infra:{industry:2,agriculture:2,energy:2,education:1,trade:1},tech:{transport:1,aviation:1,maritime:1,resilience:1,digital:1},workforce:{engineers:2,responders:1,logisticians:1,readiness:58,capacity:5},countries,relations,alliances:[],tradePartners:[],missions:[],missionDate:'',missionStats:{income:0,infra:0,research:0,turns:1,trade:0,training:0},streak:0,lastLoginDate:'',lastClaimDate:'',weekly:{key:'',progress:0,claimed:false},unlocked:[],events:[],history:[],settings:{music:true,sfx:true,volume:35,quality:'high',reduced:false,language:'fa',speed:1,auto:false},log:[],pendingEvent:null,selectedCountry:id};
 n.missions=makeMissions(n);n.missionDate=todayKey();n.log.push({turn:1,text:'شورای ملی تشکیل شد؛ مسیر توسعهٔ کشور آغاز گردید.'});return n;
 }
 function makeMissions(s){
@@ -192,7 +192,7 @@ function normalizeSave(x){
 if(!x||typeof x!=='object'||!countrySeed.some(c=>c.id===x.countryId))return null;
 const base=freshState(x.countryId);
 const merge=(a,b)=>Object.assign({},a,b||{});
-return {...base,...x,resources:merge(base.resources,x.resources),nation:merge(base.nation,x.nation),infra:merge(base.infra,x.infra),tech:merge(base.tech,x.tech),units:merge(base.units,x.units),settings:merge(base.settings,x.settings),relations:merge(base.relations,x.relations),missions:Array.isArray(x.missions)?x.missions:base.missions,countries:Array.isArray(x.countries)&&x.countries.length?x.countries:base.countries,log:Array.isArray(x.log)?x.log.slice(-40):base.log,unlocked:Array.isArray(x.unlocked)?x.unlocked:[],alliances:Array.isArray(x.alliances)?x.alliances:[],tradePartners:Array.isArray(x.tradePartners)?x.tradePartners:[]};
+return {...base,...x,resources:merge(base.resources,x.resources),nation:merge(base.nation,x.nation),infra:merge(base.infra,x.infra),tech:merge(base.tech,x.tech),workforce:merge(base.workforce,x.workforce||x.units),settings:merge(base.settings,x.settings),relations:merge(base.relations,x.relations),missions:Array.isArray(x.missions)?x.missions:base.missions,countries:Array.isArray(x.countries)&&x.countries.length?x.countries:base.countries,log:Array.isArray(x.log)?x.log.slice(-40):base.log,unlocked:Array.isArray(x.unlocked)?x.unlocked:[],alliances:Array.isArray(x.alliances)?x.alliances:[],tradePartners:Array.isArray(x.tradePartners)?x.tradePartners:[]};
 }
 let dbPromise=null;
 function openDB(){
@@ -215,7 +215,7 @@ if(!silent)toast('پیشرفت بازی ذخیره شد.');
 function addLog(text){state.log.push({turn:state.turn,text:text});if(state.log.length>35)state.log.shift()}
 function country(){return state.countries.find(c=>c.id===state.countryId)}
 function calcIncome(s=state){const n=s.nation,inf=s.infra;return Math.round(54+n.industry*8+inf.industry*17+inf.trade*12+inf.education*3)}
-function calcCosts(s=state){return Math.round(28+s.units.ground*3+s.units.air*4+s.units.naval*3+Object.values(s.tech).reduce((a,b)=>a+b,0)*2)}
+function calcCosts(s=state){return Math.round(28+s.workforce.engineers*3+s.workforce.responders*4+s.workforce.logisticians*3+Object.values(s.tech).reduce((a,b)=>a+b,0)*2)}
 function netIncome(s=state){return calcIncome(s)-calcCosts(s)}
 function calcPower(s=state){return clamp(Math.round((s.nation.technology*0.23)+(s.nation.readiness*.22)+(s.nation.stability*.18)+(Object.values(s.tech).reduce((a,b)=>a+b,0)*1.1)+(Object.values(s.infra).reduce((a,b)=>a+b,0)*1.35)+(s.nation.industry*1.25)+s.nation.influence*.1),1,100)}
 function gainXP(amount){state.xp+=amount;let need=120+(state.level-1)*65;while(state.xp>=need){state.xp-=need;state.level++;state.resources.gold+=220;addLog('سطح کشور به '+fmt(state.level)+' ارتقا یافت؛ پاداش توسعه دریافت شد.');need=120+(state.level-1)*65}}
@@ -238,7 +238,7 @@ case'stability':p=state.nation.stability;break;
 case'relations':p=Object.values(state.relations).filter(v=>v>=50).length;break;
 case'turns':p=state.missionStats.turns;break;
 case'wealth':p=state.resources.gold;break;
-case'training':p=state.units.readiness;break;
+case'training':p=state.workforce.readiness;break;
 case'trade':p=state.missionStats.trade;break;
 case'tech':p=state.missionStats.tech||0;break;
 }
@@ -326,15 +326,15 @@ if(!state)return;let html='';const c=country();
 switch(view){
 case'home':
 panelHeader('گزارش کشور','وضعیت ملی · دور '+fmt(state.turn));
-html='<div class="notice"><strong>فرماندهی عالی،</strong> کشور '+c.name+' در مسیر توسعه قرار دارد. هر دور، اقتصاد و کشورهای رقیب شبیه‌سازی می‌شوند.</div><div class="section-label">شاخص‌های ملی</div><div class="stat-grid">'+statBox('قدرت کل',fmt(calcPower(state))+'/۱۰۰','رتبهٔ راهبردی',calcPower(state))+statBox('ثبات داخلی',fmt(state.nation.stability)+'٪','اعتماد و انسجام ملی',state.nation.stability)+statBox('آمادگی نیروها',fmt(state.units.readiness)+'٪','ظرفیت سازمانی',state.units.readiness)+statBox('فناوری',fmt(state.nation.technology)+'/۱۰۰','سطح نوآوری کشور',state.nation.technology)+'</div><div class="section-label">خلاصهٔ اقتصاد</div><div class="stat-grid">'+statBox('درآمد هر دور',fmt(calcIncome()),'درآمد ناخالص')+statBox('هزینه هر دور',fmt(calcCosts()),'هزینه جاری')+statBox('تراز بودجه',fmt(netIncome()),'پس از هزینه‌های جاری')+statBox('سطح فرمانروایی',fmt(state.level),'امتیاز تجربه '+fmt(state.xp))+'</div><div class="section-label">اقدامات سریع</div><div class="action-row"><button class="action-btn" data-act="openEconomy">توسعه اقتصاد</button><button class="action-btn" data-act="openCommand">فرماندهی و آموزش</button></div><div class="section-label">آخرین گزارش‌ها</div>'+renderLogs(4);
+html='<div class="notice"><strong>فرماندهی عالی،</strong> کشور '+c.name+' در مسیر توسعه قرار دارد. هر دور، اقتصاد و کشورهای رقیب شبیه‌سازی می‌شوند.</div><div class="section-label">شاخص‌های ملی</div><div class="stat-grid">'+statBox('قدرت کل',fmt(calcPower(state))+'/۱۰۰','رتبهٔ راهبردی',calcPower(state))+statBox('ثبات داخلی',fmt(state.nation.stability)+'٪','اعتماد و انسجام ملی',state.nation.stability)+statBox('آمادگی سازمانی',fmt(state.workforce.readiness)+'٪','ظرفیت سازمانی',state.workforce.readiness)+statBox('فناوری',fmt(state.nation.technology)+'/۱۰۰','سطح نوآوری کشور',state.nation.technology)+'</div><div class="section-label">خلاصهٔ اقتصاد</div><div class="stat-grid">'+statBox('درآمد هر دور',fmt(calcIncome()),'درآمد ناخالص')+statBox('هزینه هر دور',fmt(calcCosts()),'هزینه جاری')+statBox('تراز بودجه',fmt(netIncome()),'پس از هزینه‌های جاری')+statBox('سطح فرمانروایی',fmt(state.level),'امتیاز تجربه '+fmt(state.xp))+'</div><div class="section-label">اقدامات سریع</div><div class="action-row"><button class="action-btn" data-act="openEconomy">توسعه اقتصاد</button><button class="action-btn" data-act="openCommand">فرماندهی و آموزش</button></div><div class="section-label">آخرین گزارش‌ها</div>'+renderLogs(4);
 break;
 case'economy':
 panelHeader('اقتصاد و بودجه','مدیریت منابع و زیرساخت‌های ملی');
 html='<div class="stat-grid">'+statBox('درآمد خالص',fmt(netIncome()),'در هر دور')+statBox('تولید غذا',fmt(70+state.infra.agriculture*24),'در هر دور')+statBox('تولید انرژی',fmt(45+state.infra.energy*22),'در هر دور')+statBox('تولید مواد اولیه',fmt(24+state.infra.industry*8),'در هر دور')+'</div><div class="section-label">منابع خزانه</div><div class="stat-grid">'+statBox('طلا',fmt(state.resources.gold),'ذخیرهٔ قابل استفاده')+statBox('بودجه',fmt(state.resources.budget),'اعتبار مالی')+statBox('غذا',fmt(state.resources.food),'ذخیرهٔ راهبردی')+statBox('انرژی',fmt(state.resources.energy),'ظرفیت عملیاتی')+statBox('مواد اولیه',fmt(state.resources.materials),'منابع ساخت‌وساز')+statBox('دانش',fmt(state.resources.knowledge),'سرمایهٔ پژوهشی')+'</div><div class="section-label">پروژه‌های توسعه</div>'+INFRA.map(i=>{const lv=state.infra[i.id],cost=Math.round(i.base*Math.pow(1.38,lv-1)),mat=Math.round(i.materials*Math.pow(1.3,lv-1));return itemRow(i.name,i.desc+' · سطح فعلی '+fmt(lv),fmt(cost)+' طلا','<button class="mini-btn" data-act="upgradeInfra" data-id="'+i.id+'">ارتقا · '+fmt(mat)+' مواد</button>')}).join('')+'<div class="notice">پروژه‌ها درآمد، تولید منابع و سرعت پیشرفت کشور را در دورهای بعد تغییر می‌دهند.</div>';
 break;
 case'command':
-panelHeader('فرماندهی و آموزش','آمادگی، سازماندهی و توسعهٔ فناوری');
-html='<div class="stat-grid">'+statBox('آمادگی کل',fmt(state.units.readiness)+'٪','شاخص آمادگی',state.units.readiness)+statBox('ظرفیت سازمانی',fmt(state.units.capacity),'گروه‌های قابل پشتیبانی')+statBox('نیروهای زمینی',fmt(state.units.ground),'سطح سازماندهی')+statBox('دانش فناوری',fmt(state.nation.technology),'شاخص ملی')+'</div><div class="section-label">مرکز آموزش</div><div class="notice">آموزش‌ها کاملاً انتزاعی و بازی‌محورند؛ هر دوره، آمادگی و ظرفیت سازمانی را افزایش می‌دهد.</div>'+itemRow('دورهٔ آموزش پایه','افزایش آمادگی نیروها و تجربهٔ سازمانی','۱۲۰ طلا','<button class="mini-btn" data-act="train" data-id="basic">آغاز دوره</button>')+itemRow('برنامهٔ آموزش پیشرفته','افزایش بیشتر آمادگی و ظرفیت','۲۱۰ طلا','<button class="mini-btn" data-act="train" data-id="advanced">آغاز دوره</button>')+itemRow('بازآرایی سازمانی','افزایش ظرفیت و کاهش هزینهٔ نگهداری','۱۶۰ بودجه','<button class="mini-btn" data-act="train" data-id="reform">اجرا</button>')+'<div class="section-label">مسیرهای فناوری</div>'+TECH.map(t=>itemRow(t.name,t.desc+' · سطح '+fmt(state.tech[t.id]),fmt(Math.round(t.base*Math.pow(1.4,state.tech[t.id]-1)))+' دانش','<button class="mini-btn" data-act="research" data-id="'+t.id+'">پژوهش</button>')).join('');
+panelHeader('فرماندهی و آموزش','آموزش نیروی انسانی و توسعهٔ فناوری');
+html='<div class="stat-grid">'+statBox('آمادگی سازمانی',fmt(state.workforce.readiness)+'٪','شاخص آمادگی',state.workforce.readiness)+statBox('ظرفیت سازمانی',fmt(state.workforce.capacity),'گروه‌های قابل پشتیبانی')+statBox('گروه مهندسی',fmt(state.workforce.ground),'سطح سازماندهی')+statBox('دانش فناوری',fmt(state.nation.technology),'شاخص ملی')+'</div><div class="section-label">مرکز آموزش</div><div class="notice">دوره‌های آموزشی، مهارت کارکنان، آمادگی خدمات عمومی و ظرفیت سازمانی را افزایش می‌دهند.</div>'+itemRow('دورهٔ آموزش پایه','افزایش آمادگی سازمانی و تجربهٔ سازمانی','۱۲۰ طلا','<button class="mini-btn" data-act="train" data-id="basic">آغاز دوره</button>')+itemRow('برنامهٔ آموزش پیشرفته','افزایش بیشتر آمادگی و ظرفیت','۲۱۰ طلا','<button class="mini-btn" data-act="train" data-id="advanced">آغاز دوره</button>')+itemRow('بازآرایی سازمانی','افزایش ظرفیت و کاهش هزینهٔ نگهداری','۱۶۰ بودجه','<button class="mini-btn" data-act="train" data-id="reform">اجرا</button>')+'<div class="section-label">مسیرهای فناوری</div>'+TECH.map(t=>itemRow(t.name,t.desc+' · سطح '+fmt(state.tech[t.id]),fmt(Math.round(t.base*Math.pow(1.4,state.tech[t.id]-1)))+' دانش','<button class="mini-btn" data-act="research" data-id="'+t.id+'">پژوهش</button>')).join('');
 break;
 case'diplomacy':
 panelHeader('دیپلماسی جهانی','روابط خارجی و توافق‌های بین‌المللی');
@@ -468,7 +468,7 @@ adjust('energy',Math.round(35+state.infra.energy*20-state.infra.industry*5));
 adjust('materials',Math.round(12+state.infra.industry*8));
 adjust('knowledge',Math.round(5+state.infra.education*8));
 state.nation.stability=clamp(state.nation.stability+(net>=0?1:-2)+(state.nation.population>80?-1:0),25,100);
-state.nation.readiness=clamp(state.units.readiness,0,100);
+state.nation.readiness=clamp(state.workforce.readiness,0,100);
 state.missionStats.turns++;
 state.score+=Math.max(4,Math.round(calcPower(state)/6));
 simulateAI();maybeEvent();updateQuestProgress();
@@ -515,14 +515,14 @@ state.infra[id]++;state.missionStats.infra++;state.weekly.progress=Math.min(5,(s
 function doResearch(id){
 const t=TECH.find(x=>x.id===id);if(!t)return;const cost=Math.round(t.base*Math.pow(1.4,state.tech[id]-1));
 if(!trySpend({knowledge:cost,budget:45}))return;
-state.tech[id]++;state.nation.technology=clamp(state.nation.technology+3,0,100);if(id==='defense')state.nation.stability=clamp(state.nation.stability+1,0,100);if(id==='strategic')state.nation.influence+=2;
+state.tech[id]++;state.nation.technology=clamp(state.nation.technology+3,0,100);if(id==='resilience')state.nation.stability=clamp(state.nation.stability+1,0,100);if(id==='digital')state.nation.influence+=2;
 state.missionStats.research++;state.missionStats.tech=(state.missionStats.tech||0)+3;state.weekly.progress=Math.min(5,(state.weekly.progress||0)+1);gainXP(40);addLog('فناوری «'+t.name+'» به سطح '+fmt(state.tech[id])+' رسید.');updateQuestProgress();renderAll();saveGame(true);toast('پژوهش با موفقیت تکمیل شد.');sfx(720,.16);
 }
 function doTrain(kind){
-if(kind==='basic'){if(!trySpend({gold:120,food:50}))return;state.units.readiness=clamp(state.units.readiness+8,0,100);state.units.ground++;state.units.capacity++}
-else if(kind==='advanced'){if(!trySpend({gold:210,food:100,energy:35}))return;state.units.readiness=clamp(state.units.readiness+16,0,100);state.units.ground+=2;state.units.capacity++}
-else{if(!trySpend({budget:160,knowledge:15}))return;state.units.capacity+=2;state.units.readiness=clamp(state.units.readiness+5,0,100);state.nation.stability=clamp(state.nation.stability+2,0,100)}
-state.nation.readiness=state.units.readiness;state.missionStats.training=state.units.readiness;gainXP(22);addLog('برنامهٔ آموزشی و سازمانی تکمیل شد؛ آمادگی به '+fmt(state.units.readiness)+'٪ رسید.');updateQuestProgress();renderAll();saveGame(true);toast('آمادگی کشور افزایش یافت.');sfx(550,.12);
+if(kind==='basic'){if(!trySpend({gold:120,food:50}))return;state.workforce.readiness=clamp(state.workforce.readiness+8,0,100);state.workforce.engineers++;state.workforce.capacity++}
+else if(kind==='advanced'){if(!trySpend({gold:210,food:100,energy:35}))return;state.workforce.readiness=clamp(state.workforce.readiness+16,0,100);state.workforce.responders+=2;state.workforce.capacity++}
+else{if(!trySpend({budget:160,knowledge:15}))return;state.workforce.capacity+=2;state.workforce.readiness=clamp(state.workforce.readiness+5,0,100);state.nation.stability=clamp(state.nation.stability+2,0,100)}
+state.nation.readiness=state.workforce.readiness;state.missionStats.training=state.workforce.readiness;gainXP(22);addLog('برنامهٔ آموزشی و سازمانی تکمیل شد؛ آمادگی به '+fmt(state.workforce.readiness)+'٪ رسید.');updateQuestProgress();renderAll();saveGame(true);toast('آمادگی کشور افزایش یافت.');sfx(550,.12);
 }
 function countryAction(kind,id){
 const c=state.countries.find(x=>x.id===id);if(!c||id===state.countryId)return;let rel=state.relations[id]||0;
