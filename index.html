@@ -76,26 +76,26 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),fmt=n=>Math.floor(n).toLocaleString('fa-IR'),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DB='ww4_campaign_v1',STORE='saves',VERSION=1;let db=null,state=null,selected=null,zoom=1,pan={x:0,y:0},drag=null,toastTimer=null,battleTimer=null;
 const nations=[
-{id:'ir',name:'ایران',flag:'🇮🇷',x:.66,y:.40,wealth:78,power:74,stability:73,color:'#d9a64d'},
-{id:'us',name:'ایالات متحده',flag:'🇺🇸',x:.23,y:.28,wealth:96,power:94,stability:75,color:'#d35f55'},
-{id:'ca',name:'کانادا',flag:'🇨🇦',x:.22,y:.18,wealth:85,power:72,stability:88,color:'#d35f55'},
-{id:'br',name:'برزیل',flag:'🇧🇷',x:.25,y:.68,wealth:68,power:66,stability:68,color:'#d35f55'},
-{id:'uk',name:'بریتانیا',flag:'🇬🇧',x:.43,y:.27,wealth:83,power:78,stability:79,color:'#d35f55'},
-{id:'fr',name:'فرانسه',flag:'🇫🇷',x:.46,y:.30,wealth:82,power:76,stability:78,color:'#d35f55'},
-{id:'de',name:'آلمان',flag:'🇩🇪',x:.49,y:.28,wealth:91,power:79,stability:82,color:'#d35f55'},
-{id:'es',name:'اسپانیا',flag:'🇪🇸',x:.45,y:.34,wealth:73,power:63,stability:77,color:'#d35f55'},
-{id:'ru',name:'روسیه',flag:'🇷🇺',x:.73,y:.24,wealth:79,power:91,stability:61,color:'#d35f55'},
-{id:'tr',name:'ترکیه',flag:'🇹🇷',x:.54,y:.35,wealth:66,power:68,stability:69,color:'#d35f55'},
-{id:'sa',name:'عربستان',flag:'🇸🇦',x:.65,y:.47,wealth:88,power:72,stability:77,color:'#d35f55'},
-{id:'eg',name:'مصر',flag:'🇪🇬',x:.49,y:.43,wealth:57,power:59,stability:62,color:'#d35f55'},
-{id:'za',name:'آفریقای جنوبی',flag:'🇿🇦',x:.47,y:.72,wealth:62,power:56,stability:68,color:'#d35f55'},
-{id:'in',name:'هند',flag:'🇮🇳',x:.66,y:.48,wealth:75,power:82,stability:64,color:'#d35f55'},
-{id:'cn',name:'چین',flag:'🇨🇳',x:.78,y:.35,wealth:94,power:96,stability:78,color:'#d35f55'},
-{id:'jp',name:'ژاپن',flag:'🇯🇵',x:.86,y:.42,wealth:89,power:76,stability:86,color:'#d35f55'},
-{id:'kr',name:'کره جنوبی',flag:'🇰🇷',x:.83,y:.41,wealth:86,power:70,stability:82,color:'#d35f55'},
-{id:'au',name:'استرالیا',flag:'🇦🇺',x:.84,y:.70,wealth:82,power:67,stability:87,color:'#d35f55'},
-{id:'id',name:'اندونزی',flag:'🇮🇩',x:.76,y:.57,wealth:64,power:61,stability:69,color:'#d35f55'},
-{id:'mx',name:'مکزیک',flag:'🇲🇽',x:.20,y:.43,wealth:65,power:58,stability:67,color:'#d35f55'}
+{id:'ir',name:'ایران',flag:'🇮🇷',x:0.6438,y:0.2988,wealth:78,power:74,stability:73,color:'#d9a64d'},
+{id:'us',name:'ایالات متحده',flag:'🇺🇸',x:0.2536,y:0.2467,wealth:96,power:94,stability:75,color:'#d35f55'},
+{id:'ca',name:'کانادا',flag:'🇨🇦',x:0.2636,y:0.1456,wealth:85,power:72,stability:88,color:'#d35f55'},
+{id:'br',name:'برزیل',flag:'🇧🇷',x:0.3614,y:0.5669,wealth:68,power:66,stability:68,color:'#d35f55'},
+{id:'uk',name:'بریتانیا',flag:'🇬🇧',x:0.4961,y:0.1757,wealth:83,power:78,stability:79,color:'#d35f55'},
+{id:'fr',name:'فرانسه',flag:'🇫🇷',x:0.5064,y:0.2114,wealth:82,power:76,stability:78,color:'#d35f55'},
+{id:'de',name:'آلمان',flag:'🇩🇪',x:0.5251,y:0.1844,wealth:91,power:79,stability:82,color:'#d35f55'},
+{id:'es',name:'اسپانیا',flag:'🇪🇸',x:0.4910,y:0.2509,wealth:73,power:63,stability:77,color:'#d35f55'},
+{id:'ru',name:'روسیه',flag:'🇷🇺',x:0.7094,y:0.1213,wealth:79,power:91,stability:61,color:'#d35f55'},
+{id:'tr',name:'ترکیه',flag:'🇹🇷',x:0.5911,y:0.2582,wealth:66,power:68,stability:69,color:'#d35f55'},
+{id:'sa',name:'عربستان',flag:'🇸🇦',x:0.6201,y:0.3495,wealth:88,power:72,stability:77,color:'#d35f55'},
+{id:'eg',name:'مصر',flag:'🇪🇬',x:0.5790,y:0.3339,wealth:57,power:59,stability:62,color:'#d35f55'},
+{id:'za',name:'آفریقای جنوبی',flag:'🇿🇦',x:0.5640,y:0.6824,wealth:62,power:56,stability:68,color:'#d35f55'},
+{id:'in',name:'هند',flag:'🇮🇳',x:0.7130,y:0.3594,wealth:75,power:82,stability:64,color:'#d35f55'},
+{id:'cn',name:'چین',flag:'🇨🇳',x:0.7631,y:0.2809,wealth:94,power:96,stability:78,color:'#d35f55'},
+{id:'jp',name:'ژاپن',flag:'🇯🇵',x:0.8611,y:0.2765,wealth:89,power:76,stability:86,color:'#d35f55'},
+{id:'kr',name:'کره جنوبی',flag:'🇰🇷',x:0.8322,y:0.2736,wealth:86,power:70,stability:82,color:'#d35f55'},
+{id:'au',name:'استرالیا',flag:'🇦🇺',x:0.8625,y:0.6544,wealth:82,power:67,stability:87,color:'#d35f55'},
+{id:'id',name:'اندونزی',flag:'🇮🇩',x:0.8168,y:0.5053,wealth:64,power:61,stability:69,color:'#d35f55'},
+{id:'mx',name:'مکزیک',flag:'🇲🇽',x:0.2251,y:0.3712,wealth:65,power:58,stability:67,color:'#d35f55'}
 ];
 const catalog=[
 {id:'air',name:'هواپیمای امداد و انتقال',cat:'هوایی',icon:'✈',price:950,power:12,desc:'دارایی پشتیبانی برای جابه‌جایی نیروهای امدادی و افزایش آمادگی کشور.'},
@@ -162,7 +162,7 @@ function aiTurn(){for(const n of state.world){if(n.id===state.countryId||n.owner
 function attack(id){const target=state.world.find(n=>n.id===id);if(!target||target.owner===state.countryId)return;const units=Object.values(state.inventory).reduce((a,b)=>a+b,0);if(!units){toast('ابتدا از فروشگاه واحدهای بازی تهیه کن.');openShop();return}if(state.money<550){toast('برای آغاز عملیات به ۵۵۰ طلا نیاز داری.');return}const cost=550,our=totalPower()+Math.round(state.stability*.25),def=target.power+Math.round(target.stability*.2)+target.aiInventory*3;const roll=our*.72+Math.random()*our*.56,enemy=def*.76+Math.random()*def*.48;const win=roll>enemy;state.money-=cost;state.budget=Math.max(0,state.budget-120);state.turn++;state.xp+=win?100:35;state.score+=win?180:20;if(win){target.owner=state.countryId;state.territory++;state.wins++;state.money+=900;state.stability=clamp(state.stability-4,0,100);log('رقابت با '+target.name+' به پیروزی انجامید؛ منطقه به قلمرو تو پیوست.')}else{state.losses++;state.stability=clamp(state.stability-8,0,100);state.money+=120;log('عملیات در '+target.name+' نتیجه مطلوب نداشت.')}progress('battle');state.level=1+Math.floor(state.xp/300);aiTurn();save();renderTop();showBattle(target,win,our,def,roll,enemy)}
 function showBattle(target,win,our,def,roll,enemy){$('#battle').classList.add('show');$('#bfLeft').textContent=own().flag+' '+own().name;$('#bfRight').textContent=target.flag+' '+target.name;$('#battleSub').textContent='شبیه‌سازی رقابت جهانی · دور '+state.turn;const left=$('#armyLeft'),right=$('#armyRight');left.innerHTML='';right.innerHTML='';const icons=['▰','✦','◈','⬡','✈','▣'];for(let i=0;i<Math.min(10,Math.max(3,Object.values(state.inventory).reduce((a,b)=>a+b,0)));i++){const u=document.createElement('div');u.className='unit';u.textContent=icons[i%icons.length];left.append(u)}for(let i=0;i<Math.min(10,Math.max(3,Math.round(target.power/12)));i++){const u=document.createElement('div');u.className='unit';u.textContent=icons[(i+2)%icons.length];right.append(u)}$('#battleMsg').innerHTML='<p>نیروهای بازی در حال ورود به صحنه هستند...</p><small>محاسبه نتیجه با شاخص قدرت، آمادگی و شانس بازی</small>';$('#battleDone').disabled=true;let frame=0;clearInterval(battleTimer);battleTimer=setInterval(()=>{frame++;const units=[...left.children,...right.children];units.forEach((u,i)=>{if(frame%2===0&&i%2===frame%3)u.classList.add('hit');else u.classList.remove('hit')});if(frame===1){left.style.transform='translateX(12px)';right.style.transform='translateX(-12px)'}if(frame===3){left.style.transform='';right.style.transform=''}if(frame>=6){clearInterval(battleTimer);$('#battleMsg').innerHTML='<p style="color:'+(win?'#8de1a9':'#ff9b8c')+';font-size:17px;font-weight:bold">'+(win?'پیروزی در رقابت!':'عقب‌نشینی؛ این بار موفق نشدی')+'</p><p>'+(win?'قلمرو جدید به نقشه اضافه شد و ۹۰۰ طلا پاداش گرفتی.':'قدرت رقیب بیشتر بود؛ می‌توانی اقتصاد و موجودی را تقویت کنی.')+'</p><small>قدرت تو: '+fmt(our)+' · قدرت رقیب: '+fmt(def)+' · هزینه عملیات: ۵۵۰ طلا</small>';$('#battleDone').disabled=false;drawMap() }},520)}
 function finishBattle(){$('#battle').classList.remove('show');selected=null;closeCountry();renderWorld()}
-function openSettings(){openSheet('تنظیمات و مدیریت کارزار','<div class="settingrow"><span>افکت‌های صوتی</span><input type="checkbox" id="fxSetting" '+(state.settings.fx?'checked':'')+'></div><div class="settingrow"><span>موسیقی</span><input type="checkbox" id="musicSetting" '+(state.settings.music?'checked':'')+'></div><div class="settingrow"><span>سرعت دورهای بازی</span><select id="speedSetting"><option value="1">عادی</option><option value="2">سریع</option></select></div><div class="sectiontitle">مدیریت ذخیره</div><div class="grid">'+item('ذخیره‌سازی','ذخیره وضعیت فعلی روی دستگاه','خودکار','<button class="btn" data-save>ذخیره کن</button>')+item('شروع کارزار جدید','انتخاب کشور تازه و ساخت دنیای جدید','بازنشانی کامل','<button class="btn red" data-reset>شروع مجدد</button>')+'</div><p class="smallmuted">شروع مجدد پس از تأیید، ذخیره قبلی را جایگزین می‌کند. همه اطلاعات فقط روی همین دستگاه نگهداری می‌شوند.</p><div class="sectiontitle">درباره بازی</div><p class="smallmuted">WORLD WAR 4 · RISE OF NATIONS<br>ساخته‌شده توسط طاها حصارکی<br>Taha Hesaraki</p>');$('#speedSetting').value=state.settings.speed}
+function openSettings(){openSheet('تنظیمات و مدیریت کارزار','<div class="settingrow"><span>افکت‌های صوتی</span><input type="checkbox" id="fxSetting" '+(state.settings.fx?'checked':'')+'></div><div class="settingrow"><span>موسیقی</span><input type="checkbox" id="musicSetting" '+(state.settings.music?'checked':'')+'></div><div class="settingrow"><span>سرعت دورهای بازی</span><select id="speedSetting"><option value="1">عادی</option><option value="2">سریع</option></select></div><div class="sectiontitle">مدیریت ذخیره</div><div class="grid">'+item('ذخیره‌سازی','ذخیره وضعیت فعلی روی دستگاه','خودکار','<button class="btn" data-save>ذخیره کن</button>')+item('شروع کارزار جدید','انتخاب کشور تازه و ساخت دنیای جدید','بازنشانی کامل','<button class="btn red" data-reset>شروع مجدد</button>')+'</div><p class="smallmuted">شروع مجدد پس از تأیید، ذخیره قبلی را جایگزین می‌کند. همه اطلاعات فقط روی همین دستگاه نگهداری می‌شوند.</p><div class="sectiontitle">درباره بازی</div><p class="smallmuted">WORLD WAR 4 · RISE OF NATIONS<br>ساخته‌شده توسط طاها حصارکی<br>Taha Hesaraki<br><span style="opacity:.75">نقشه: Menelabs VectorAtlas · CC BY 4.0 · داده‌های Natural Earth</span></p>');$('#speedSetting').value=state.settings.speed}
 function resetConfirm(){openSheet('تأیید شروع مجدد','<p>با شروع کارزار تازه، کشور، موجودی، اقتصاد، قلمرو و تاریخچه فعلی بازنشانی می‌شوند. این کار قابل بازگشت نیست.</p><div class="startactions"><button class="btn red" data-confirmreset>بله، انتخاب کشور جدید</button><button class="btn ghost" data-cancelreset>انصراف</button></div>')}
 function chooseNation(){closeSheet();$('#continueGame').style.display='none';$('#start').classList.remove('hidden');renderNationGrid()}
 function renderNationGrid(){const g=$('#nationGrid');g.innerHTML=nations.map(n=>'<button class="nation '+(n.id===(state?.countryId||'ir')?'selected':'')+'" data-nation="'+n.id+'"><b>'+n.flag+' '+n.name+'</b><small>اقتصاد '+n.wealth+' · قدرت '+n.power+'</small></button>').join('')}
