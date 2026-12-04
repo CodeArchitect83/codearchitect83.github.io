@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1001" id="world-map">
 <defs>
- <linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#0b2940"/><stop offset=".55" stop-color="#123c55"/><stop offset="1" stop-color="#071a2c"/></linearGradient>
- <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#8fa99a"/><stop offset=".55" stop-color="#5c8279"/><stop offset="1" stop-color="#385e59"/></linearGradient>
- <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#a9d1d1" stroke-opacity=".09"/></pattern>
+ <linearGradient id="ocean" x2=".12" y2="1"><stop stop-color="#173f56"/><stop offset=".42" stop-color="#0d2b40"/><stop offset="1" stop-color="#061522"/></linearGradient>
+ <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#b5c3a5"/><stop offset=".34" stop-color="#718f83"/><stop offset=".72" stop-color="#496d68"/><stop offset="1" stop-color="#294b4e"/></linearGradient>
+ <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#a9d1d1" stroke-opacity=".065"/></pattern><radialGradient id="seaGlow"><stop stop-color="#39728a" stop-opacity=".36"/><stop offset="1" stop-color="#071a2a" stop-opacity="0"/></radialGradient><filter id="landShadow" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <style>
-path{fill:url(#land);stroke:#d9d5b7;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+path{fill:url(#land);stroke:#c8d6c6;stroke-opacity:.72;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#landShadow)}
 #ir{fill:#c89a52;stroke:#ffe0a0;stroke-width:2.5}
 #us,#ca{fill:#527c8c}
 #cn,#ru{fill:#9a665d}
 #de,#fr,#gb,#es{fill:#668b81}
 #au,#br,#in{fill:#718e6b}
 </style>
-<rect width="2000" height="1001" fill="url(#ocean)"/>
+<rect width="2000" height="1001" fill="url(#ocean)"/><ellipse cx="980" cy="475" rx="1040" ry="620" fill="url(#seaGlow)"/>
 <rect width="2000" height="1001" fill="url(#grid)"/>
 <g>
   <path id="fj" d="M2000,667.632L2000,670.344L1992.205,670.81ZM1989.587,675.619L1991.96,679.207L1985.453,679.283ZM1.148,667.375L1.148,667.375L1.148,667.375Z"/>
@@ -203,5 +203,5 @@ path{fill:url(#land);stroke:#d9d5b7;stroke-width:1.65;stroke-linejoin:round;stro
   <path id="km" d="M1247.091,645.49L1247.371,646.257L1247.368,646.834L1247.25,647.018L1247.001,646.899L1246.541,646.438L1245.667,645.989L1246.068,645.952L1246.303,645.998L1246.551,645.957L1246.706,645.704L1246.737,645.553L1246.955,645.434ZM1243.27,646.743L1243.661,647.083L1242.576,646.942L1242.405,646.635L1242.396,646.41L1242.802,646.459ZM1241.477,644.488L1241.371,644.562L1240.864,644.245L1240.574,644.171L1240.148,643.658L1240.311,641.882L1240.448,641.655L1240.55,641.562L1240.786,641.528L1241.072,641.751L1240.997,642.893L1241.376,643.662L1241.619,644.271Z"/>
   <path id="cv" d="M860.168,484.223L859.626,484.337L859.398,484.282L859.323,483.84L859.214,483.55L859.238,483.42L860.481,482.85L860.919,482.945L861.224,483.4L861.016,483.652ZM869.754,494.993L869.418,495.503L868.682,495.462L868.303,495.252L867.861,494.61L867.875,494.114L868.031,493.684L868.003,493.31L868.066,493.212L868.293,493.276L868.33,493.528L869,494.143L869.249,494.263ZM861.739,484.936L861.283,485.069L861,485.052L860.594,484.856L860.722,484.644L861.161,484.408L861.464,484.359L861.712,484.779ZM872.679,488.163L873.143,488.265L873.319,488.228L873.614,488.251L873.93,488.542L873.99,488.852L873.833,489.241L873.219,489.559L872.866,489.522L872.448,489.231L872.688,488.657ZM864.954,495.835L864.521,496.047L864.219,495.955L863.932,495.736L863.794,495.419L863.906,495.147L864.489,494.824L864.836,494.929L865.023,495.428ZM866.179,486.023L866.409,486.187L866.485,486.303L866.144,486.365L865.316,486.151L865.095,486.282L864.876,486.742L864.455,486.046L864.484,485.79L864.574,485.716L865.161,485.899ZM872.843,485.82L872.665,486.104L872.448,485.687L872.33,485.588L872.273,484.988L872.595,484.809L872.751,484.794L872.756,485.414ZM871.21,494.277L871.056,494.297L870.823,494.047L870.875,493.701L870.849,493.609L871.054,493.24L871.457,493.272L871.559,493.546L871.579,494.111Z"/>
 </g>
-<rect width="2000" height="1001" fill="none" stroke="#a7c7c7" stroke-opacity=".2" stroke-width="8"/>
+<rect width="2000" height="1001" fill="none" stroke="#a7c7c7" stroke-opacity=".28" stroke-width="8"/>
 </svg>
