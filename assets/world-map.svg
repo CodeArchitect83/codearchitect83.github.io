@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1001" id="world-map">
 <defs>
- <linearGradient id="ocean" x2=".12" y2="1"><stop stop-color="#173f56"/><stop offset=".42" stop-color="#0d2b40"/><stop offset="1" stop-color="#061522"/></linearGradient>
- <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#b5c3a5"/><stop offset=".34" stop-color="#718f83"/><stop offset=".72" stop-color="#496d68"/><stop offset="1" stop-color="#294b4e"/></linearGradient>
- <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#a9d1d1" stroke-opacity=".065"/></pattern><radialGradient id="seaGlow"><stop stop-color="#39728a" stop-opacity=".36"/><stop offset="1" stop-color="#071a2a" stop-opacity="0"/></radialGradient><filter id="landShadow" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="ocean" x2=".12" y2="1"><stop stop-color="#16384d"/><stop offset=".38" stop-color="#0c2539"/><stop offset=".76" stop-color="#081b2d"/><stop offset="1" stop-color="#040f1c"/></linearGradient>
+ <linearGradient id="land" x2=".8" y2="1"><stop stop-color="#9eb6aa"/><stop offset=".28" stop-color="#718f89"/><stop offset=".62" stop-color="#496d70"/><stop offset="1" stop-color="#263f50"/></linearGradient>
+ <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#a9d1d1" stroke-opacity=".065"/></pattern><radialGradient id="seaGlow"><stop stop-color="#4c91a5" stop-opacity=".34"/><stop offset="1" stop-color="#071a2a" stop-opacity="0"/></radialGradient><filter id="landShadow" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/><feOffset dy="5" result="offset"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
 <style>
-path{fill:url(#land);stroke:#c8d6c6;stroke-opacity:.72;stroke-width:1.35;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#landShadow)}
-#ir{fill:#c89a52;stroke:#ffe0a0;stroke-width:2.5}
+path{fill:url(#land);stroke:#c3d8d0;stroke-opacity:.76;stroke-width:1.45;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:url(#landShadow)}
+#ir{fill:#c69a55;stroke:#ffe2a2;stroke-width:2.8}
 #us,#ca{fill:#527c8c}
 #cn,#ru{fill:#9a665d}
 #de,#fr,#gb,#es{fill:#668b81}
 #au,#br,#in{fill:#718e6b}
 </style>
-<rect width="2000" height="1001" fill="url(#ocean)"/><ellipse cx="980" cy="475" rx="1040" ry="620" fill="url(#seaGlow)"/>
+<rect width="2000" height="1001" fill="url(#ocean)"/><path d="M0 500H2000M1000 0V1001" stroke="#b8d7dc" stroke-opacity=".10" stroke-width="2"/><ellipse cx="1000" cy="500" rx="990" ry="490" fill="none" stroke="#b9d8d8" stroke-opacity=".12" stroke-width="2"/><ellipse cx="980" cy="475" rx="1040" ry="620" fill="url(#seaGlow)"/>
 <rect width="2000" height="1001" fill="url(#grid)"/>
 <g>
   <path id="fj" d="M2000,667.632L2000,670.344L1992.205,670.81ZM1989.587,675.619L1991.96,679.207L1985.453,679.283ZM1.148,667.375L1.148,667.375L1.148,667.375Z"/>
