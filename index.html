@@ -124,5 +124,6 @@ window.addEventListener('resize',resizeCanvas);document.addEventListener('visibi
 }
 async function init(){bind();try{await openDB();const s=await load();if(s&&s.version===VERSION){state=s;dailyCheck();renderNationGrid();$('#continueGame').style.display='inline-block';}else{$('#continueGame').style.display='none';renderNationGrid()}}catch(e){toast('ذخیره‌سازی مرورگر در دسترس نیست.')}resizeCanvas();if(state){$('#start').classList.remove('hidden');}else{$('#continueGame').style.display='none'}setInterval(()=>{if(state){dailyCheck();save()}},30000)}
 init();
+if('serviceWorker' in navigator && location.protocol==='https:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 })();
 </script></body></html>
