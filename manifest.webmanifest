@@ -1,0 +1,14 @@
+{
+  "name": "WORLD WAR 4 — Global Strategy",
+  "short_name": "WORLD WAR 4",
+  "description": "An offline single-player world strategy game",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111a",
+  "theme_color": "#07111a",
+  "icons": [
+    { "src": "./assets/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
