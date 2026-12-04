@@ -1,5 +1,5 @@
-const CACHE_NAME = 'world-war-4-offline-v2';
-const CORE = ['./', './index.html'];
+const CACHE_NAME = 'world-war-4-offline-v3';
+const CORE = ['./', './index.html', './assets/world-map.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
