@@ -197,6 +197,28 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;back
 .startScreen.launching,.startscreen.launching{opacity:0!important;transform:scale(1.035)!important;filter:blur(8px)!important;transition:opacity .48s ease,transform .48s ease,filter .48s ease!important;pointer-events:none!important}
 .main.game-enter{animation:mapArrival .8s cubic-bezier(.16,.7,.2,1) both}
 @keyframes mapArrival{from{opacity:0;transform:scale(1.025);filter:brightness(.5) blur(4px)}to{opacity:1;transform:none;filter:none}}
+
+/* Critical start-screen recovery: keep the launch controls visible on mobile */
+#start.startscreen{position:fixed!important;inset:0!important;z-index:99999!important;width:100vw!important;height:100vh!important;height:100dvh!important;min-height:100vh!important;min-height:100dvh!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;padding:clamp(10px,2.4vh,24px) 12px!important;background:radial-gradient(ellipse at 50% 18%,#28495b 0,#0d2131 48%,#030911 100%)!important;animation:launchCurtain .95s cubic-bezier(.16,.78,.2,1) both!important}
+#start.startscreen.hidden{display:none!important}
+#start .startbox{width:min(620px,100%)!important;max-height:calc(100dvh - 24px)!important;height:auto!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;overflow:hidden!important;padding:clamp(12px,2.2vh,22px) clamp(13px,3vw,24px)!important;border-radius:22px!important;animation:launchCard .9s .08s cubic-bezier(.18,.8,.2,1) both!important}
+#start .emblem{flex:0 0 auto!important;width:clamp(54px,8vh,76px)!important;height:clamp(54px,8vh,76px)!important;margin:0 auto 7px!important}
+#start .emblem svg{width:78%!important;height:78%!important}
+#start h1{flex:0 0 auto!important;margin:4px 0!important;font-size:clamp(25px,6.8vw,42px)!important;line-height:1.15!important;letter-spacing:clamp(1px,.7vw,4px)!important}
+#start .sub{flex:0 0 auto!important;font-size:10px!important;letter-spacing:3px!important}
+#start> .startbox>p:not(.smallmuted){flex:0 0 auto!important;margin:8px auto 10px!important;font-size:clamp(10px,2.6vw,12px)!important;line-height:1.65!important;max-width:520px!important}
+#start .nationgrid{flex:1 1 auto!important;min-height:78px!important;max-height:min(31vh,250px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;align-content:start!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;margin:8px 0 10px!important;padding:2px 3px 6px!important;scrollbar-width:thin!important;scrollbar-color:#b99655 #102131!important}
+#start .nation{min-height:54px!important;padding:9px 10px!important;border-radius:11px!important}
+#start .nation b{font-size:clamp(10px,2.8vw,12px)!important}
+#start .nation small{font-size:9px!important}
+#start .startactions{flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:8px 0 5px!important;padding-top:9px!important;border-top:1px solid #d5b56d44!important}
+#start .startactions .btn{min-width:0!important;min-height:45px!important;width:100%!important;font-size:12px!important}
+#start .smallmuted{flex:0 0 auto!important;margin:4px 0 0!important;font-size:9px!important}
+#start .startbox:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#e9ca83,#80c4cc,#e9ca83,transparent);animation:launchLine 2.8s ease-in-out infinite}
+@keyframes launchCurtain{0%{opacity:0;filter:blur(8px);background-color:#02070d}100%{opacity:1;filter:none}}
+@keyframes launchCard{0%{opacity:0;transform:translateY(38px) scale(.96);filter:blur(7px)}65%{opacity:1}100%{transform:none;filter:none}}
+@keyframes launchLine{0%,100%{opacity:.5;filter:brightness(.8)}50%{opacity:1;filter:brightness(1.7)}}
+@media(max-height:700px){#start .emblem{width:48px!important;height:48px!important;margin-bottom:4px!important}#start .startbox{padding:10px 13px!important}#start> .startbox>p:not(.smallmuted){margin:5px auto 6px!important}#start .nationgrid{max-height:24vh!important}#start .nation{min-height:46px!important;padding:7px!important}#start .startactions .btn{min-height:40px!important}}
 </style><style>
 /* WORLD WAR 4 — visual and interaction overhaul */
 :root{--bg:#080f17;--panel:#111f2b;--panel2:#172b39;--line:#365061;--gold:#e8c47c;--red:#c96c60;--cyan:#76c5d0;--green:#80c7a2;--ink:#e8edf0;--muted:#91a5b0;--shadow:0 18px 48px #000b}
