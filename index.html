@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#080b10">
+<meta name="description" content="WORLD DOMINION — Rise of Nations | بازی استراتژی جهانی آفلاین">
+<title>WORLD DOMINION — RISE OF NATIONS</title>
+<style>
+:root{--bg:#080b10;--bg2:#0d1219;--panel:#111923;--panel2:#17212c;--line:rgba(193,162,104,.2);--gold:#d8b36b;--gold2:#f0d39a;--red:#a63a3a;--red2:#d45a50;--text:#e9e4d9;--muted:#8994a0;--green:#73b99b;--blue:#6da7cb;--shadow:0 18px 55px rgba(0,0,0,.48);--safeB:env(safe-area-inset-bottom,0px);--safeT:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;overflow:hidden}body{background:radial-gradient(ellipse at 50% 35%,#19232c 0,#0a0e14 48%,#05070a 100%);-webkit-tap-highlight-color:transparent}button,input,select{font:inherit}button{color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}#app{position:relative;width:100%;height:100%;min-height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(30,44,55,.26),transparent 65%)}
+#intro{position:absolute;inset:0;z-index:50;background:#030609;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity 1s ease,visibility 1s}#intro.hide{opacity:0;visibility:hidden;pointer-events:none}#intro canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.94}.intro-grid{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.8%,rgba(216,179,107,.07) 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,rgba(216,179,107,.06) 50%,transparent 50.2%);background-size:90px 90px;mask-image:radial-gradient(ellipse,#000 5%,transparent 77%)}.intro-content{position:relative;text-align:center;padding:24px;animation:introRise 1.4s .35s both}.intro-kicker{font-size:10px;letter-spacing:5px;color:#c69d59;margin-bottom:17px}.intro-title{font:900 clamp(34px,8vw,76px)/1.04 Georgia,serif;letter-spacing:2px;color:#f2e7d0;text-shadow:0 0 28px rgba(216,179,107,.34),0 5px 25px #000}.intro-title span{display:block;color:#bd944d;font-size:.44em;letter-spacing:9px;margin-top:14px}.intro-rule{width:min(270px,65vw);height:1px;margin:27px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}.intro-sub{color:#8794a2;font-size:11px;letter-spacing:3px}.intro-progress{height:2px;width:min(220px,58vw);margin:28px auto 0;background:#1a222b;overflow:hidden}.intro-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#785329,#f2d394);animation:loadbar 3.4s .3s forwards}.skip-intro{position:absolute;bottom:calc(24px + var(--safeB));left:24px;background:rgba(8,12,17,.6);border:1px solid rgba(216,179,107,.32);padding:10px 15px;border-radius:4px;color:#c7b38f;font-size:11px;letter-spacing:1px}
+@keyframes loadbar{to{width:100%}}@keyframes introRise{from{opacity:0;transform:translateY(25px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}@keyframes shine{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.screen{position:absolute;inset:0;display:none;overflow:hidden}.screen.active{display:block;animation:fadeIn .45s ease both}
+#menuScreen{background:#070b10}.menu-map{position:absolute;inset:0;width:100%;height:100%;opacity:.48;filter:saturate(.72)}.menu-vignette{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,12,.95) 0%,rgba(5,8,12,.74) 36%,rgba(5,8,12,.12) 100%),linear-gradient(0deg,#070b10 0%,transparent 30%,rgba(4,7,10,.4) 100%)}.menu-top{position:absolute;top:calc(25px + var(--safeT));right:clamp(22px,6vw,86px);left:clamp(22px,6vw,86px);display:flex;align-items:center;justify-content:space-between;z-index:2}.brand-mini{display:flex;align-items:center;gap:12px}.brand-mark{width:34px;height:34px;border:1px solid rgba(216,179,107,.55);display:grid;place-items:center;transform:rotate(45deg);background:rgba(216,179,107,.06);box-shadow:0 0 24px rgba(216,179,107,.12)}.brand-mark svg{transform:rotate(-45deg);width:22px;height:22px;color:var(--gold)}.brand-mini strong{font:700 13px Georgia,serif;letter-spacing:2px;color:#ebdfc8}.brand-mini small{display:block;font:9px Tahoma;letter-spacing:2.5px;color:#a38b67;margin-top:4px}.edition{font-size:9px;letter-spacing:2px;color:#7e8993;border:1px solid rgba(255,255,255,.1);padding:8px 11px}
+.menu-layout{position:absolute;inset:0;display:flex;align-items:center;z-index:1;padding:90px clamp(22px,6vw,86px) 65px}.menu-copy{width:min(510px,100%);margin-top:5vh}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;margin-bottom:17px}.menu-heading{font:900 clamp(42px,8vw,84px)/.95 Georgia,serif;letter-spacing:1px;color:#f0e9dc;text-shadow:0 7px 40px rgba(0,0,0,.7)}.menu-heading span{display:block;font-size:.39em;color:#c29a5d;letter-spacing:8px;margin-top:16px}.menu-desc{color:#9ba5ae;font-size:12px;line-height:2.1;max-width:380px;margin:26px 0 31px}.menu-actions{display:grid;grid-template-columns:repeat(2,minmax(140px,210px));gap:10px;max-width:430px}.menu-btn{position:relative;display:flex;align-items:center;gap:12px;min-height:49px;padding:0 15px;text-align:right;background:linear-gradient(115deg,rgba(24,33,43,.9),rgba(12,17,24,.87));border:1px solid rgba(191,165,117,.2);color:#d8d1c4;transition:.25s;overflow:hidden}.menu-btn:before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent,rgba(236,199,131,.08),transparent);transform:translateX(110%);transition:.5s}.menu-btn:hover,.menu-btn:active{border-color:rgba(216,179,107,.72);transform:translateY(-2px);background:#1b2631}.menu-btn:hover:before{transform:translateX(-110%)}.menu-btn.primary{grid-column:span 2;background:linear-gradient(110deg,#72512b,#a27b42 55%,#5b4024);color:#fff3dc;border-color:#c49b5c;box-shadow:0 8px 28px rgba(117,78,32,.24)}.menu-btn svg{width:19px;height:19px;color:var(--gold);flex:none}.menu-btn.primary svg{color:#fff0d0}.menu-btn span{font-size:12px;position:relative;z-index:1}.menu-footer{position:absolute;bottom:calc(19px + var(--safeB));right:clamp(22px,6vw,86px);left:clamp(22px,6vw,86px);display:flex;justify-content:space-between;color:#58636d;font-size:9px;letter-spacing:1px;z-index:2}.menu-footer strong{color:#9f8966;font-weight:400}
+#selectScreen{background:radial-gradient(ellipse at 50% 30%,#1b2731,#080c12 65%);padding:calc(26px + var(--safeT)) clamp(15px,4vw,48px) calc(20px + var(--safeB));overflow:auto}.select-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.select-head h2{margin:0;font:700 clamp(20px,4vw,30px) Georgia,serif;color:#f0e4cb}.select-head p{margin:7px 0 0;color:var(--muted);font-size:11px}.ghost-btn{background:transparent;border:1px solid rgba(216,179,107,.3);color:#cdb98e;padding:9px 13px;font-size:11px;border-radius:3px}.country-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;max-width:1100px;margin:0 auto}.country-card{position:relative;text-align:right;border:1px solid rgba(255,255,255,.09);background:linear-gradient(135deg,rgba(26,37,48,.94),rgba(12,18,25,.95));padding:15px;min-height:126px;transition:.2s;overflow:hidden}.country-card:after{content:"";position:absolute;width:100px;height:100px;border-radius:50%;background:var(--accent);opacity:.08;filter:blur(24px);left:-20px;bottom:-45px}.country-card.selected{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(216,179,107,.16),0 0 24px rgba(216,179,107,.1)}.country-card .cc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.flag-chip{width:34px;height:23px;border:1px solid rgba(255,255,255,.18);box-shadow:0 2px 6px #000;display:inline-flex;overflow:hidden;border-radius:2px}.flag-chip i{flex:1}.country-card strong{font-size:13px;font-weight:600}.country-card small{display:block;color:#91a0ac;font-size:9px;margin-top:5px}.country-bars{display:flex;gap:5px;align-items:center}.country-bars i{display:block;height:3px;background:var(--accent);border-radius:3px;opacity:.8}.select-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;max-width:1100px;margin:22px auto 0;padding-top:15px;border-top:1px solid var(--line);color:#818d96;font-size:10px}.gold-btn{border:1px solid #d5ad6d;background:linear-gradient(110deg,#78572f,#b38a4d);color:#fff4df;padding:12px 23px;font-weight:700;font-size:12px;box-shadow:0 7px 22px rgba(134,93,42,.22);transition:.2s}.gold-btn:active{transform:scale(.98)}
+#gameScreen{background:#080c12}.game-top{height:68px;position:absolute;top:0;right:0;left:0;padding:calc(8px + var(--safeT)) 18px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(216,179,107,.15);background:linear-gradient(180deg,rgba(7,11,16,.98),rgba(11,17,24,.92));z-index:5;box-shadow:0 7px 30px rgba(0,0,0,.25)}.game-brand{display:flex;align-items:center;gap:10px;min-width:120px}.game-brand .brand-mark{width:28px;height:28px}.game-brand strong{font:700 11px Georgia,serif;letter-spacing:1px}.game-brand small{display:block;font:8px Tahoma;color:#a99066;margin-top:3px;letter-spacing:1.6px}.top-country{display:flex;align-items:center;gap:8px;min-width:0}.top-country strong{font-size:12px;white-space:nowrap}.top-country small{display:block;color:#88949d;font-size:9px;margin-top:3px}.top-resources{display:flex;align-items:center;gap:7px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:center}.resource-pill{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:6px;padding:7px 9px;white-space:nowrap;border-radius:3px;font-size:10px}.resource-pill b{color:#e8c986;font-weight:700}.resource-pill small{color:#77848d;font-size:8px}.resource-pill svg{width:14px;height:14px;color:var(--gold)}.turn-btn{background:#8d3e35;border:1px solid #c16a55;color:#fff0df;padding:9px 12px;font-size:10px;white-space:nowrap}.turn-btn:hover{background:#a64b40}
+.map-area{position:absolute;inset:68px 0 68px;background:radial-gradient(ellipse at 50% 45%,#15232b,#081019 70%);overflow:hidden}.map-area:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.6) 100%)}#mapCanvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.map-controls{position:absolute;left:14px;top:14px;z-index:2;display:flex;flex-direction:column;gap:6px}.map-controls button{width:34px;height:34px;background:rgba(9,15,21,.78);border:1px solid rgba(216,179,107,.24);color:#d4bd91;font-size:18px}.map-controls .map-home{font-size:11px}.map-legend{position:absolute;right:15px;top:14px;z-index:2;padding:8px 10px;background:rgba(7,12,17,.65);border:1px solid rgba(216,179,107,.18);color:#9eabb3;font-size:9px;display:flex;align-items:center;gap:8px}.legend-dot{width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 8px var(--gold)}.map-caption{position:absolute;bottom:15px;right:18px;color:#7e909a;font-size:9px;z-index:2;pointer-events:none}.map-caption strong{color:#d0b27a;font-weight:500}.map-side{position:absolute;top:15px;right:15px;z-index:3;width:245px;max-width:calc(100% - 30px);background:linear-gradient(145deg,rgba(19,29,38,.96),rgba(8,14,20,.96));border:1px solid rgba(216,179,107,.26);box-shadow:var(--shadow);padding:15px;display:none;backdrop-filter:blur(12px)}.map-side.show{display:block;animation:fadeIn .2s}.map-side h3{margin:0 0 5px;font-size:15px}.map-side .region{font-size:9px;color:#85949e}.map-side .country-stat{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0}.country-stat div{background:rgba(255,255,255,.035);padding:8px}.country-stat small{display:block;color:#82919c;font-size:8px}.country-stat b{display:block;color:#e3c991;font-size:12px;margin-top:4px}.side-actions{display:flex;gap:6px;flex-wrap:wrap}.side-actions button{flex:1;min-width:70px;padding:8px 7px;font-size:9px;background:rgba(216,179,107,.1);border:1px solid rgba(216,179,107,.25);color:#ddc99f}.side-close{position:absolute;left:9px;top:9px;border:0;background:none;color:#91a0a9;font-size:16px}
+.game-panel{position:absolute;left:0;top:68px;bottom:68px;width:min(390px,100%);z-index:4;background:linear-gradient(150deg,rgba(15,23,31,.97),rgba(8,13,19,.98));border-right:1px solid rgba(216,179,107,.19);box-shadow:15px 0 45px rgba(0,0,0,.35);transform:translateX(-105%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow:hidden;display:flex;flex-direction:column}.game-panel.open{transform:translateX(0)}.panel-head{padding:18px 18px 13px;border-bottom:1px solid rgba(216,179,107,.13);display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}.panel-head h2{margin:0;font:700 20px Georgia,serif;color:#ead8b4}.panel-head small{display:block;color:#81909b;font-size:9px;margin-top:5px}.panel-close{width:30px;height:30px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#bdc4c7}.panel-body{padding:15px 17px 30px;overflow:auto;overscroll-behavior:contain;flex:1}.panel-body::-webkit-scrollbar{width:4px}.panel-body::-webkit-scrollbar-thumb{background:#35424a;border-radius:4px}
+.section-label{font-size:9px;letter-spacing:1.5px;color:#c0a16c;margin:18px 0 10px;display:flex;align-items:center;gap:8px}.section-label:after{content:"";height:1px;background:linear-gradient(90deg,rgba(216,179,107,.28),transparent);flex:1}.stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat-box{padding:11px;background:linear-gradient(135deg,rgba(36,49,60,.75),rgba(17,26,35,.8));border:1px solid rgba(255,255,255,.065);position:relative;overflow:hidden}.stat-box:after{content:"";position:absolute;bottom:0;right:0;width:32%;height:1px;background:var(--gold);opacity:.6}.stat-box small{font-size:9px;color:#91a0aa;display:block}.stat-box strong{font-size:17px;color:#f0ddb3;display:block;margin-top:6px;font-weight:600}.stat-box em{font-size:8px;color:#788b96;font-style:normal;display:block;margin-top:4px}.progress{height:5px;background:#25323d;margin-top:9px;overflow:hidden;border-radius:4px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#926c3d,#e3c17b);border-radius:4px}.action-row{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.action-btn{border:1px solid rgba(216,179,107,.26);background:linear-gradient(120deg,rgba(126,91,47,.23),rgba(31,42,51,.7));padding:10px 11px;font-size:10px;color:#e4d2ad;flex:1;min-width:100px;text-align:center;transition:.18s}.action-btn:hover{border-color:var(--gold);background:rgba(164,125,65,.2)}.action-btn:disabled{opacity:.35;cursor:not-allowed}.action-btn.red{border-color:rgba(190,84,73,.3);background:rgba(139,53,48,.17);color:#e0aaa0}.action-btn.green{border-color:rgba(104,173,140,.35);background:rgba(48,105,82,.18);color:#b4ddc9}.action-btn.full{flex-basis:100%}.item-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.06)}.item-row:last-child{border-bottom:0}.item-main{min-width:0}.item-main strong{font-size:11px;display:block;color:#e0d9ca}.item-main small{display:block;color:#7f8e98;font-size:9px;margin-top:5px;line-height:1.6}.item-meta{text-align:left;white-space:nowrap}.item-meta b{display:block;color:#e3c27f;font-size:11px}.item-meta small{display:block;color:#74838d;font-size:8px;margin-top:4px}.mini-btn{border:1px solid rgba(216,179,107,.32);background:rgba(216,179,107,.1);color:#e2cca0;padding:7px 9px;font-size:9px;white-space:nowrap}.mini-btn:disabled{opacity:.35}.notice{padding:12px;background:rgba(216,179,107,.07);border-right:2px solid #b68b4c;color:#b9b1a1;font-size:10px;line-height:1.9;margin:12px 0}.notice strong{color:#e6c98f}.reward-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.reward-day{min-height:78px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.035);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.reward-day b{font-size:10px;color:#c4cdd0}.reward-day small{font-size:8px;color:#8f9ba2}.reward-day.done{border-color:rgba(105,174,137,.4);background:rgba(67,132,100,.12)}.reward-day.today{border-color:var(--gold);box-shadow:inset 0 0 12px rgba(216,179,107,.1)}.reward-day.future{opacity:.42}.mission-card{padding:12px;margin:8px 0;border:1px solid rgba(255,255,255,.075);background:linear-gradient(110deg,rgba(31,43,53,.74),rgba(13,20,27,.84))}.mission-top{display:flex;justify-content:space-between;gap:10px}.mission-top strong{font-size:10px}.mission-top small{font-size:8px;color:#a89168}.mission-card p{color:#87959e;font-size:9px;line-height:1.7;margin:8px 0}.mission-foot{display:flex;justify-content:space-between;align-items:center;color:#8c9aa1;font-size:8px;margin-top:7px}.mission-done{color:#86c5a5}.rank-row{display:grid;grid-template-columns:25px 1fr 70px;gap:8px;align-items:center;padding:10px 5px;border-bottom:1px solid rgba(255,255,255,.055)}.rank-row .rank-n{font:italic 17px Georgia;color:#b99a66}.rank-row strong{font-size:10px}.rank-row small{display:block;color:#7d8c96;font-size:8px;margin-top:4px}.rank-row b{font-size:10px;text-align:left;color:#e0c58e}.log-item{padding:9px 10px;margin-bottom:6px;background:rgba(255,255,255,.025);border-right:2px solid #7f6845}.log-item small{font-size:8px;color:#8a989f}.log-item p{margin:5px 0 0;font-size:9px;line-height:1.7;color:#c0c6c4}
+.bottom-nav{position:absolute;right:0;left:0;bottom:0;height:68px;padding:5px 12px calc(5px + var(--safeB));display:flex;align-items:center;justify-content:space-around;gap:5px;background:linear-gradient(0deg,rgba(5,8,12,.99),rgba(12,18,25,.98));border-top:1px solid rgba(216,179,107,.2);z-index:6}.nav-btn{min-width:58px;flex:1;max-width:110px;border:0;background:transparent;color:#7e8d97;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;position:relative;font-size:8px}.nav-btn svg{width:19px;height:19px;stroke:currentColor;transition:.2s}.nav-btn.active{color:#e3c48b}.nav-btn.active:before{content:"";position:absolute;top:-6px;left:25%;right:25%;height:2px;background:var(--gold);box-shadow:0 0 10px rgba(216,179,107,.6)}.nav-btn.active svg{filter:drop-shadow(0 0 6px rgba(216,179,107,.35));transform:translateY(-1px)}
+#toast{position:absolute;z-index:80;bottom:calc(82px + var(--safeB));left:50%;transform:translateX(-50%) translateY(20px);background:rgba(18,28,36,.96);border:1px solid rgba(216,179,107,.38);box-shadow:var(--shadow);padding:11px 16px;color:#e8d6b1;font-size:10px;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:.25s;white-space:normal}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#modalHost{position:absolute;inset:0;z-index:30;pointer-events:none}#modalHost .modal-shade{position:absolute;inset:0;background:rgba(0,0,0,.72);display:grid;place-items:center;padding:18px;pointer-events:auto;backdrop-filter:blur(5px);animation:fadeIn .18s}.modal{width:min(440px,100%);background:linear-gradient(145deg,#1b2731,#0c131b);border:1px solid rgba(216,179,107,.45);box-shadow:0 22px 70px rgba(0,0,0,.65);padding:22px;position:relative}.modal:before{content:"";position:absolute;top:0;right:18px;left:18px;height:1px;background:linear-gradient(90deg,transparent,#d8b36b,transparent)}.modal h2{font:700 21px Georgia,serif;color:#ead8b6;margin:0 0 9px}.modal p{font-size:10px;line-height:2;color:#a8b1b5}.modal-actions{display:flex;gap:8px;margin-top:17px}.modal-actions button{flex:1}
+#toast,button,.action-btn,.nav-btn{user-select:none;-webkit-user-select:none}
+@media(min-width:950px){.menu-copy{margin-right:4vw}.map-side{right:22px;top:22px}.game-panel{width:390px}.top-resources{justify-content:flex-end}.menu-layout{padding-left:10vw}}
+@media(max-width:700px){.game-top{height:76px;padding-right:10px;padding-left:10px;gap:6px}.game-brand{min-width:38px}.game-brand>div:last-child{display:none}.top-country{flex:1}.top-country strong{font-size:10px}.top-country small{font-size:8px}.top-resources{justify-content:flex-start;max-width:48vw;gap:4px}.resource-pill{padding:6px;font-size:9px;gap:4px}.resource-pill small{display:none}.resource-pill svg{width:12px}.turn-btn{padding:8px 8px;font-size:9px}.map-area{inset:76px 0 64px}.game-panel{top:76px;bottom:64px;width:min(380px,100%)}.bottom-nav{height:64px}.nav-btn{font-size:8px}.nav-btn svg{width:18px;height:18px}.map-legend{top:10px;right:10px;font-size:8px}.map-controls{top:10px;left:10px}.map-side{top:52px;right:10px}.menu-top{top:calc(18px + var(--safeT))}.menu-layout{padding-top:75px;padding-bottom:70px;align-items:center}.menu-copy{margin-top:0}.menu-heading{font-size:clamp(39px,12vw,66px)}.menu-desc{font-size:10px;margin:19px 0 21px}.menu-actions{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}.menu-btn{min-height:46px;padding:0 10px;gap:9px}.menu-btn span{font-size:10px}.menu-footer{font-size:8px}.edition{display:none}.select-bottom{align-items:flex-start;flex-direction:column}.select-bottom button{width:100%}.country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.country-card{min-height:116px;padding:12px}.intro-kicker{font-size:8px;letter-spacing:3px}.intro-title{font-size:clamp(34px,11vw,57px)}}
+@media(max-height:620px) and (orientation:landscape){.menu-layout{padding-top:65px;padding-bottom:45px}.menu-copy{width:430px}.menu-heading{font-size:48px}.menu-desc{margin:12px 0 15px}.menu-btn{min-height:39px}.menu-actions{gap:6px}.menu-footer{bottom:8px}.game-top{height:58px}.map-area{inset:58px 0 56px}.game-panel{top:58px;bottom:56px}.bottom-nav{height:56px}.nav-btn svg{width:16px;height:16px}.nav-btn{gap:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<section id="intro">
+<canvas id="introCanvas"></canvas><div class="intro-grid"></div>
+<div class="intro-content"><div class="intro-kicker">A NEW ERA OF POWER</div><div class="intro-title">WORLD<br>DOMINION<span>RISE OF NATIONS</span></div><div class="intro-rule"></div><div class="intro-sub">THE WORLD IS YOURS TO SHAPE</div><div class="intro-progress"><i></i></div></div>
+<button class="skip-intro" data-act="skipIntro">رد کردن مقدمه</button>
+</section>
+<section id="menuScreen" class="screen active">
+<canvas id="menuCanvas" class="menu-map"></canvas><div class="menu-vignette"></div>
+<div class="menu-top"><div class="brand-mini"><div class="brand-mark" id="logoMark"></div><div><strong>WORLD DOMINION</strong><small>RISE OF NATIONS</small></div></div><div class="edition">OFFLINE GRAND STRATEGY · v1.0</div></div>
+<div class="menu-layout"><div class="menu-copy"><div class="eyebrow">THE FUTURE IS NOT GIVEN. IT IS BUILT.</div><div class="menu-heading">WORLD<br>DOMINION<span>RISE OF NATIONS</span></div><p class="menu-desc">سرنوشت جهان در دستان توست. اقتصاد بساز، فناوری را گسترش بده، اتحاد شکل بده و کشور خود را به قدرتی تعیین‌کننده تبدیل کن.</p>
+<div class="menu-actions">
+<button class="menu-btn primary" data-act="newGame"><span id="iconStart"></span><span>شروع بازی جدید</span></button>
+<button class="menu-btn" data-act="continue"><span id="iconContinue"></span><span>ادامه بازی</span></button>
+<button class="menu-btn" data-act="countrySelect"><span id="iconWorld"></span><span>انتخاب کشور</span></button>
+<button class="menu-btn" data-act="missions"><span id="iconMission"></span><span>مأموریت‌ها</span></button>
+<button class="menu-btn" data-act="rewards"><span id="iconReward"></span><span>جوایز روزانه</span></button>
+<button class="menu-btn" data-act="achievements"><span id="iconAch"></span><span>دستاوردها</span></button>
+<button class="menu-btn" data-act="ranking"><span id="iconRank"></span><span>رتبه‌بندی جهان</span></button>
+<button class="menu-btn" data-act="settings"><span id="iconSettings"></span><span>تنظیمات</span></button>
+<button class="menu-btn" data-act="guide"><span id="iconGuide"></span><span>راهنمای بازی</span></button>
+<button class="menu-btn" data-act="about"><span id="iconAbout"></span><span>درباره بازی</span></button>
+</div></div></div>
+<div class="menu-footer"><span>© TAHA HESARAKI · <strong>OFFLINE WORLD SIMULATION</strong></span><span>NO SERVER · NO API · NO LIMITS</span></div>
+</section>
+<section id="selectScreen" class="screen">
+<div class="select-head"><div><h2>انتخاب سرنوشت ملت</h2><p>هر کشور نقطهٔ شروع متفاوتی دارد؛ مسیر پیشرفت را خودت بساز.</p></div><button class="ghost-btn" data-act="backMenu">بازگشت</button></div>
+<div id="countryGrid" class="country-grid"></div>
+<div class="select-bottom"><span>قدرت‌ها و منابع، مقادیر تعادلی داخل بازی هستند و آمار واقعی کشورها محسوب نمی‌شوند.</span><button class="gold-btn" data-act="startSelected">تأیید کشور و آغاز بازی</button></div>
+</section>
+<section id="gameScreen" class="screen">
+<header class="game-top">
+<div class="game-brand"><div class="brand-mark" id="gameLogo"></div><div><strong>WORLD DOMINION</strong><small>RISE OF NATIONS</small></div></div>
+<div class="top-country"><span id="topFlag" class="flag-chip"></span><div><strong id="topCountryName">—</strong><small id="topTurn">دور ۱ · سال ۲۰۲۶</small></div></div>
+<div class="top-resources" id="topResources"></div>
+<button class="turn-btn" data-act="endTurn">پایان دور <span>›</span></button>
+</header>
+<div class="map-area" id="mapArea">
+<canvas id="mapCanvas"></canvas>
+<div class="map-controls"><button data-act="zoomIn" aria-label="بزرگ‌نمایی">+</button><button data-act="zoomOut" aria-label="کوچک‌نمایی">−</button><button class="map-home" data-act="resetMap" aria-label="بازنشانی نقشه">◎</button></div>
+<div class="map-legend"><i class="legend-dot"></i><span>قلمروها و مراکز قدرت</span></div>
+<div class="map-caption"><strong>WORLD INTELLIGENCE MAP</strong> · برای جابه‌جایی، نقشه را بکش</div>
+<aside id="mapSide" class="map-side"></aside>
+</div>
+<aside id="gamePanel" class="game-panel"><div class="panel-head"><div><h2 id="panelTitle">گزارش کشور</h2><small id="panelSubtitle">مرکز فرماندهی و مدیریت</small></div><button class="panel-close" data-act="closePanel">×</button></div><div class="panel-body" id="panelBody"></div></aside>
+<nav class="bottom-nav">
+<button class="nav-btn active" data-nav="home"><span class="nav-icon" id="navHome"></span><span>خانه</span></button>
+<button class="nav-btn" data-nav="world"><span class="nav-icon" id="navWorld"></span><span>جهان</span></button>
+<button class="nav-btn" data-nav="economy"><span class="nav-icon" id="navEconomy"></span><span>اقتصاد</span></button>
+<button class="nav-btn" data-nav="command"><span class="nav-icon" id="navCommand"></span><span>فرماندهی</span></button>
+<button class="nav-btn" data-nav="menu"><span class="nav-icon" id="navMenu"></span><span>منو</span></button>
+</nav>
+</section>
+<div id="modalHost"></div><div id="toast"></div>
+</div>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const SVG={
+crown:'<path d="m3 8 5 4 4-8 4 8 5-4-2 12H5L3 8Z"/><path d="M5 23h14"/>',
+play:'<path d="m8 5 12 7-12 7V5Z"/>',save:'<path d="M4 3h14l3 3v15H4z"/><path d="M8 3v6h8V3M8 21v-8h8v8"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/>',gift:'<rect x="3" y="9" width="18" height="12" rx="1"/><path d="M2 5h20v4H2zM12 5v16m0-16c-6 0-7-5-3-5 3 0 3 5 3 5Zm0 0c6 0 7-5 3-5-3 0-3 5-3 5Z"/>',star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6Z"/>',rank:'<path d="M4 20h16M6 17V8h4v9m2 0V4h4v13m2 0v-6h4v6"/>',settings:'<circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.4.8l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.4-.8l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.7l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.4-.8l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.4.8l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.6Z"/>',book:'<path d="M4 4h6a3 3 0 0 1 3 3v14a3 3 0 0 0-3-3H4zM20 4h-4a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h4z"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>',home:'<path d="m3 11 9-8 9 8v10h-6v-6H9v6H3z"/>',bank:'<path d="m3 10 9-7 9 7H3Zm2 2v7m5-7v7m4-7v7m5-7v7M3 22h18"/>',shield:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',handshake:'<path d="m3 12 5-5 4 2 4-2 5 5-6 7-4-3-4 3-4-7Z"/><path d="m8 7 3-3 4 3m-7 9 3-3 3 3"/>',flask:'<path d="M9 3h6m-5 0v7l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7 16h10"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1zm13-9a3 3 0 1 0 0-6m1 9a5 5 0 0 1 4 5"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M15 8c-.5-1-1.5-1.5-3-1.5-2 0-3 1-3 2.2 0 3.6 6 1.5 6 5 0 1.4-1.2 2.5-3.2 2.5-1.5 0-2.7-.6-3.3-1.7M12 4v16"/>',food:'<path d="M4 4v8m4-8v8M6 4v16m13-16v16m0-16c-4 4-4 8 0 8"/>',energy:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',material:'<path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m3 7 9 5 9-5m-9 5v10"/>',knowledge:'<path d="M4 5h6a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 5h-4a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h4z"/>',chart:'<path d="M3 3v18h18M7 14l4-4 3 2 6-7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(SVG[name]||SVG.globe)+'</svg>'}
+const iconMap={logoMark:'crown',gameLogo:'crown',iconStart:'play',iconContinue:'save',iconWorld:'globe',iconMission:'target',iconReward:'gift',iconAch:'star',iconRank:'rank',iconSettings:'settings',iconGuide:'book',iconAbout:'info',navHome:'home',navWorld:'globe',navEconomy:'bank',navCommand:'shield',navMenu:'book'};
+Object.keys(iconMap).forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=icon(iconMap[id])});
+const countrySeed=[
+{id:'ir',name:'ایران',region:'خاورمیانه',x:585,y:188,pop:84,eco:74,power:68,stability:72,tech:62,accent:'#b28c52',flag:['#23966b','#f2eee2','#bd4b43'],industry:5},
+{id:'us',name:'ایالات متحده',region:'آمریکای شمالی',x:175,y:165,pop:92,eco:98,power:97,stability:78,tech:94,accent:'#5d86b7',flag:['#b4484a','#f0e8d9','#526f9b'],industry:8},
+{id:'cn',name:'چین',region:'شرق آسیا',x:735,y:163,pop:99,eco:96,power:91,stability:82,tech:88,accent:'#b44c42',flag:['#bd433e','#dfb35f','#bd433e'],industry:9},
+{id:'de',name:'آلمان',region:'اروپای مرکزی',x:502,y:111,pop:58,eco:86,power:72,stability:88,tech:91,accent:'#7898b8',flag:['#252525','#b94d42','#d2ad63'],industry:8},
+{id:'ru',name:'روسیه',region:'اروپای شرقی',x:650,y:90,pop:78,eco:77,power:91,stability:68,tech:76,accent:'#7e8caa',flag:['#dedede','#6687b0','#b74e4a'],industry:7},
+{id:'in',name:'هند',region:'جنوب آسیا',x:630,y:240,pop:95,eco:80,power:72,stability:70,tech:77,accent:'#b88950',flag:['#db9d55','#eee9d9','#4f9a70'],industry:6},
+{id:'br',name:'برزیل',region:'آمریکای جنوبی',x:264,y:330,pop:83,eco:71,power:63,stability:71,tech:67,accent:'#68a17d',flag:['#4d996a','#e4c35d','#4d82a6'],industry:5},
+{id:'jp',name:'ژاپن',region:'شرق آسیا',x:838,y:165,pop:56,eco:85,power:70,stability:91,tech:96,accent:'#b46d69',flag:['#eee8df','#bd5652','#eee8df'],industry:8},
+{id:'fr',name:'فرانسه',region:'اروپای غربی',x:474,y:133,pop:52,eco:79,power:69,stability:82,tech:83,accent:'#6687b0',flag:['#5475a2','#eee8dd','#bd5b52'],industry:7},
+{id:'uk',name:'بریتانیا',region:'اروپای غربی',x:452,y:103,pop:48,eco:80,power:73,stability:85,tech:87,accent:'#7e8fb3',flag:['#536b97','#eee8dd','#b24b51'],industry:7},
+{id:'tr',name:'ترکیه',region:'آناتولی',x:545,y:158,pop:55,eco:66,power:67,stability:69,tech:65,accent:'#ae5c50',flag:['#bd4a45','#eee6d4','#bd4a45'],industry:5},
+{id:'sa',name:'عربستان',region:'شبه‌جزیره عربستان',x:560,y:215,pop:42,eco:77,power:64,stability:83,tech:63,accent:'#6d9a74',flag:['#4c956c','#e4e6d9','#4c956c'],industry:5},
+{id:'eg',name:'مصر',region:'شمال آفریقا',x:508,y:225,pop:56,eco:54,power:56,stability:64,tech:54,accent:'#b28b53',flag:['#bd5145','#eee6d5','#4e9a76'],industry:4},
+{id:'za',name:'آفریقای جنوبی',region:'آفریقای جنوبی',x:490,y:350,pop:38,eco:53,power:55,stability:68,tech:60,accent:'#6d9b7a',flag:['#4c986f','#e8d9a4','#547eae'],industry:4},
+{id:'ca',name:'کانادا',region:'آمریکای شمالی',x:160,y:78,pop:46,eco:81,power:62,stability:91,tech:83,accent:'#8193b3',flag:['#bd514c','#eee8df','#bd514c'],industry:6},
+{id:'au',name:'استرالیا',region:'اقیانوسیه',x:845,y:350,pop:42,eco:75,power:61,stability:91,tech:82,accent:'#6487a9',flag:['#526b95','#eee8dd','#526b95'],industry:6},
+{id:'mx',name:'مکزیک',region:'آمریکای مرکزی',x:180,y:223,pop:64,eco:61,power:53,stability:65,tech:58,accent:'#67a082',flag:['#4b956d','#eee6d8','#bd5149'],industry:4},
+{id:'id',name:'اندونزی',region:'جنوب شرق آسیا',x:750,y:285,pop:68,eco:59,power:54,stability:70,tech:57,accent:'#b75b53',flag:['#bd5149','#eee6da','#bd5149'],industry:4},
+{id:'it',name:'ایتالیا',region:'اروپای جنوبی',x:500,y:145,pop:45,eco:68,power:58,stability:82,tech:78,accent:'#69a17d',flag:['#58946a','#eee8da','#bd5149'],industry:6},
+{id:'es',name:'اسپانیا',region:'اروپای جنوبی',x:457,y:157,pop:43,eco:65,power:52,stability:84,tech:74,accent:'#b28b52',flag:['#bd5149','#e2c36e','#bd5149'],industry:5},
+{id:'ng',name:'نیجریه',region:'غرب آفریقا',x:465,y:260,pop:74,eco:48,power:49,stability:55,tech:47,accent:'#65a080',flag:['#4d996b','#eee8da','#4d996b'],industry:3},
+{id:'kr',name:'کره جنوبی',region:'شرق آسیا',x:808,y:180,pop:41,eco:79,power:67,stability:88,tech:95,accent:'#6d93bb',flag:['#eee8dd','#bd5149','#536e9a'],industry:8},
+{id:'ar',name:'آرژانتین',region:'آمریکای جنوبی',x:247,y:414,pop:42,eco:50,power:45,stability:64,tech:62,accent:'#7397b4',flag:['#77a4c7','#eee8da','#77a4c7'],industry:4},
+{id:'pk',name:'پاکستان',region:'جنوب آسیا',x:600,y:207,pop:60,eco:46,power:56,stability:58,tech:51,accent:'#65a078',flag:['#4d956a','#eee8da','#4d956a'],industry:3},
+{id:'nl',name:'هلند',region:'اروپای غربی',x:492,y:100,pop:32,eco:76,power:46,stability:92,tech:87,accent:'#b57b4d',flag:['#bd5149','#eee8da','#617fa6'],industry:7}
+];
+const DAILY_POOL=[
+{type:'income',title:'اقتصاد رو به رشد',desc:'درآمد خالص کشور را به ۱۲۰ واحد در هر دور برسان.',target:120,reward:{gold:260,knowledge:20},difficulty:'آسان'},
+{type:'infra',title:'سازندگی ملی',desc:'۲ سطح زیرساخت جدید توسعه بده.',target:2,reward:{gold:220,materials:35},difficulty:'متوسط'},
+{type:'research',title:'مرزهای دانش',desc:'سطح یکی از شاخه‌های فناوری را افزایش بده.',target:1,reward:{knowledge:45,gold:150},difficulty:'متوسط'},
+{type:'stability',title:'ثبات پایدار',desc:'ثبات داخلی کشور را به ۸۰ برسان.',target:80,reward:{budget:180,food:90},difficulty:'آسان'},
+{type:'relations',title:'پل‌های دیپلماسی',desc:'با ۲ کشور رابطهٔ دوستانه ایجاد کن.',target:2,reward:{gold:180,knowledge:25},difficulty:'متوسط'},
+{type:'turns',title:'پیشروی راهبردی',desc:'۳ دور شبیه‌سازی را کامل کن.',target:3,reward:{gold:200,energy:50},difficulty:'آسان'},
+{type:'wealth',title:'ذخیرهٔ ملی',desc:'ذخیرهٔ طلا را به ۱۸۰۰ برسان.',target:1800,reward:{materials:45,knowledge:20},difficulty:'متوسط'},
+{type:'training',title:'آمادگی سازمانی',desc:'آمادگی نیروها را به ۸۰ برسان.',target:80,reward:{gold:190,food:100},difficulty:'متوسط'},
+{type:'trade',title:'شبکهٔ بازرگانی',desc:'یک توافق تجاری موفق ثبت کن.',target:1,reward:{gold:260,budget:120},difficulty:'سخت'},
+{type:'tech',title:'افق فناوری',desc:'مجموع شاخص فناوری کشور را ۳ واحد افزایش بده.',target:3,reward:{knowledge:60,gold:160},difficulty:'سخت'}
+];
+const INFRA=[
+{id:'industry',name:'مجتمع‌های صنعتی',desc:'افزایش درآمد بودجه و تولید مواد اولیه',base:240,materials:25,icon:'material'},
+{id:'agriculture',name:'شبکه کشاورزی',desc:'افزایش تولید غذا و تاب‌آوری اقتصادی',base:180,materials:18,icon:'food'},
+{id:'energy',name:'زیرساخت انرژی',desc:'افزایش ظرفیت و تولید انرژی',base:220,materials:22,icon:'energy'},
+{id:'education',name:'دانشگاه و پژوهش',desc:'افزایش تولید دانش و سرعت توسعه فناوری',base:260,materials:30,icon:'knowledge'},
+{id:'trade',name:'شبکهٔ بازرگانی',desc:'تقویت درآمد و روابط اقتصادی خارجی',base:230,materials:24,icon:'chart'}
+];
+const TECH=[
+{id:'ground',name:'سامانه‌های زمینی',desc:'ارتقای شاخص آمادگی و سازماندهی زمینی',base:55,icon:'shield'},
+{id:'air',name:'سامانه‌های هوایی',desc:'افزایش شاخص پشتیبانی و پوشش هوایی',base:65,icon:'globe'},
+{id:'naval',name:'ناوگان دریایی',desc:'افزایش ظرفیت بازرگانی و حضور دریایی',base:60,icon:'target'},
+{id:'defense',name:'شبکهٔ دفاعی',desc:'افزایش تاب‌آوری و قدرت بازدارندگی',base:58,icon:'shield'},
+{id:'strategic',name:'فناوری راهبردی',desc:'افزایش دانش، نفوذ و امتیاز قدرت کل',base:75,icon:'flask'}
+];
+const DAY_REWARDS=[
+{label:'ذخیرهٔ طلا',desc:'۳۰۰ طلا',r:{gold:300}},
+{label:'بسته منابع',desc:'غذا و مواد اولیه',r:{food:130,materials:30}},
+{label:'بودجه توسعه',desc:'۲۵۰ بودجه',r:{budget:250}},
+{label:'دانش پژوهشی',desc:'۵۵ دانش',r:{knowledge:55}},
+{label:'پاداش ویژه',desc:'۶۵۰ طلا و ۴۰ دانش',r:{gold:650,knowledge:40}},
+{label:'کاروان تدارکات',desc:'غذا، انرژی و مواد',r:{food:180,energy:100,materials:45}},
+{label:'جایزه بزرگ هفتگی',desc:'۱۲۰۰ طلا و ۱۰۰ دانش',r:{gold:1200,knowledge:100}}
+];
+const ACHS=[
+{id:'first',title:'آغاز یک عصر',desc:'اولین دور بازی را کامل کن.',test:s=>s.turn>=2,reward:150},
+{id:'builder',title:'معمار توسعه',desc:'مجموع زیرساخت‌ها را به ۱۲ برسان.',test:s=>Object.values(s.infra).reduce((a,b)=>a+b,0)>=12,reward:280},
+{id:'scholar',title:'عصر دانش',desc:'مجموع فناوری را به ۱۵ برسان.',test:s=>Object.values(s.tech).reduce((a,b)=>a+b,0)>=15,reward:350},
+{id:'diplomat',title:'دیپلمات بزرگ',desc:'با ۴ کشور رابطهٔ دوستانه ایجاد کن.',test:s=>Object.values(s.relations).filter(v=>v>=50).length>=4,reward:300},
+{id:'wealth',title:'خزانه‌دار',desc:'ذخیرهٔ طلا را به ۳۰۰۰ برسان.',test:s=>s.resources.gold>=3000,reward:400},
+{id:'steady',title:'ثبات ملی',desc:'ثبات کشور را به ۹۰ برسان.',test:s=>s.nation.stability>=90,reward:300},
+{id:'leader',title:'قدرت تعیین‌کننده',desc:'قدرت کشور را به ۹۰ برسان.',test:s=>calcPower(s)>=90,reward:700},
+{id:'collector',title:'تاریخ‌ساز',desc:'۵ دستاورد را باز کن.',test:s=>s.unlocked.length>=5,reward:500}
+];
+let state=null, selectedCountry='ir', activeNav='home', mapZoom=1,mapPan={x:0,y:0}, mapSelected=null, mapCanvas, mapCtx, resizeObserver=null, toastTimer=null, autoTimer=null, audioCtx=null, musicNodes=null, audioStarted=false;
+const DB_NAME='world_dominion_db',DB_VERSION=1,STORE='saves',SAVE_KEY='main_save';
+const fmt=n=>Math.floor(Number(n)||0).toLocaleString('fa-IR');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayDiff=(a,b)=>{if(!a||!b)return 0;return Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/86400000)};
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function rng(seed){let x=seed>>>0;return function(){x+=0x6D2B79F5;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function freshState(id){
+const base=countrySeed.find(c=>c.id===id)||countrySeed[0],r=rng(hash(id+todayKey()+String(Date.now())));
+const countries=countrySeed.map(c=>({...c,level:1,infra:2,techLevel:Math.max(1,Math.round(c.tech/32)),stability:c.stability,economy:c.eco,readiness:clamp(46+Math.round(r()*22),0,100),alliances:[],trade:false,aiMood:Math.round(r()*30)}));
+const relations={};countries.forEach(c=>{if(c.id!==id)relations[c.id]=Math.round((r()*42)-18)});
+const n={id:'WD-'+Math.random().toString(36).slice(2,9).toUpperCase(),version:1,createdAt:Date.now(),lastSavedAt:Date.now(),countryId:id,turn:1,year:2026,level:1,xp:0,score:0,resources:{gold:Math.round(750+base.eco*7),budget:Math.round(380+base.eco*4),food:Math.round(420+base.pop*3),energy:Math.round(320+base.industry*13),materials:Math.round(230+base.industry*10),knowledge:Math.round(80+base.tech*.9)},nation:{population:base.pop,stability:base.stability,technology:Math.round(base.tech/10),readiness:58,influence:35,industry:base.industry},infra:{industry:2,agriculture:2,energy:2,education:1,trade:1},tech:{ground:1,air:1,naval:1,defense:1,strategic:1},units:{ground:2,air:1,naval:1,readiness:58,capacity:5},countries,relations,alliances:[],tradePartners:[],missions:[],missionDate:'',missionStats:{income:0,infra:0,research:0,turns:1,trade:0,training:0},streak:0,lastLoginDate:'',lastClaimDate:'',weekly:{key:'',progress:0,claimed:false},unlocked:[],events:[],history:[],settings:{music:true,sfx:true,volume:35,quality:'high',reduced:false,language:'fa',speed:1,auto:false},log:[],pendingEvent:null,selectedCountry:id};
+n.missions=makeMissions(n);n.missionDate=todayKey();n.log.push({turn:1,text:'شورای ملی تشکیل شد؛ مسیر توسعهٔ کشور آغاز گردید.'});return n;
+}
+function makeMissions(s){
+const day=todayKey(),rr=rng(hash(day+s.id)),pool=DAILY_POOL.slice(),picked=[];
+while(picked.length<5&&pool.length){const i=Math.floor(rr()*pool.length);picked.push(pool.splice(i,1)[0])}
+return picked.map((m,i)=>({id:day+'-'+i+'-'+m.type,type:m.type,title:m.title,desc:m.desc,target:m.target,reward:{...m.reward},difficulty:m.difficulty,progress:0,done:false,claimed:false}));
+}
+function normalizeSave(x){
+if(!x||typeof x!=='object'||!countrySeed.some(c=>c.id===x.countryId))return null;
+const base=freshState(x.countryId);
+const merge=(a,b)=>Object.assign({},a,b||{});
+return {...base,...x,resources:merge(base.resources,x.resources),nation:merge(base.nation,x.nation),infra:merge(base.infra,x.infra),tech:merge(base.tech,x.tech),units:merge(base.units,x.units),settings:merge(base.settings,x.settings),relations:merge(base.relations,x.relations),missions:Array.isArray(x.missions)?x.missions:base.missions,countries:Array.isArray(x.countries)&&x.countries.length?x.countries:base.countries,log:Array.isArray(x.log)?x.log.slice(-40):base.log,unlocked:Array.isArray(x.unlocked)?x.unlocked:[],alliances:Array.isArray(x.alliances)?x.alliances:[],tradePartners:Array.isArray(x.tradePartners)?x.tradePartners:[]};
+}
+let dbPromise=null;
+function openDB(){
+if(!('indexedDB'in window))return Promise.reject(new Error('IndexedDB unavailable'));
+if(dbPromise)return dbPromise;
+dbPromise=new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'key'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+return dbPromise;
+}
+async function loadSave(){
+try{const db=await openDB();const value=await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),rq=tx.objectStore(STORE).get(SAVE_KEY);rq.onsuccess=()=>resolve(rq.result?rq.result.data:null);rq.onerror=()=>reject(rq.error)});if(value)return normalizeSave(value)}catch(e){}
+try{const raw=localStorage.getItem('wd_fallback');if(raw)return normalizeSave(JSON.parse(raw))}catch(e){}
+return null;
+}
+async function saveGame(silent){
+if(!state)return;state.lastSavedAt=Date.now();const data=JSON.parse(JSON.stringify(state));
+try{const db=await openDB();await new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({key:SAVE_KEY,data:data});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+catch(e){try{localStorage.setItem('wd_fallback',JSON.stringify(data))}catch(err){if(!silent)toast('فضای ذخیره‌سازی در دسترس نیست.')} }
+if(!silent)toast('پیشرفت بازی ذخیره شد.');
+}
+function addLog(text){state.log.push({turn:state.turn,text:text});if(state.log.length>35)state.log.shift()}
+function country(){return state.countries.find(c=>c.id===state.countryId)}
+function calcIncome(s=state){const n=s.nation,inf=s.infra;return Math.round(54+n.industry*8+inf.industry*17+inf.trade*12+inf.education*3)}
+function calcCosts(s=state){return Math.round(28+s.units.ground*3+s.units.air*4+s.units.naval*3+Object.values(s.tech).reduce((a,b)=>a+b,0)*2)}
+function netIncome(s=state){return calcIncome(s)-calcCosts(s)}
+function calcPower(s=state){return clamp(Math.round((s.nation.technology*0.23)+(s.nation.readiness*.22)+(s.nation.stability*.18)+(Object.values(s.tech).reduce((a,b)=>a+b,0)*1.1)+(Object.values(s.infra).reduce((a,b)=>a+b,0)*1.35)+(s.nation.industry*1.25)+s.nation.influence*.1),1,100)}
+function gainXP(amount){state.xp+=amount;let need=120+(state.level-1)*65;while(state.xp>=need){state.xp-=need;state.level++;state.resources.gold+=220;addLog('سطح کشور به '+fmt(state.level)+' ارتقا یافت؛ پاداش توسعه دریافت شد.');need=120+(state.level-1)*65}}
+function adjust(key,amount){state.resources[key]=Math.max(0,(state.resources[key]||0)+amount)}
+function trySpend(cost){
+for(const k in cost){if((state.resources[k]||0)<cost[k]){toast('منابع کافی نیست: '+resourceName(k));return false}}
+for(const k in cost)adjust(k,-cost[k]);return true;
+}
+function resourceName(k){return({gold:'طلا',budget:'بودجه',food:'غذا',energy:'انرژی',materials:'مواد اولیه',knowledge:'دانش'})[k]||k}
+function rewardText(r){return Object.entries(r).map(([k,v])=>fmt(v)+' '+resourceName(k)).join(' · ')}
+function applyReward(r){Object.entries(r).forEach(([k,v])=>adjust(k,v));gainXP(18)}
+function trackMissions(){
+if(!state.missions)return;
+state.missions.forEach(m=>{
+let p=0;switch(m.type){
+case'income':p=Math.max(0,netIncome());break;
+case'infra':p=state.missionStats.infra;break;
+case'research':p=state.missionStats.research;break;
+case'stability':p=state.nation.stability;break;
+case'relations':p=Object.values(state.relations).filter(v=>v>=50).length;break;
+case'turns':p=state.missionStats.turns;break;
+case'wealth':p=state.resources.gold;break;
+case'training':p=state.units.readiness;break;
+case'trade':p=state.missionStats.trade;break;
+case'tech':p=state.missionStats.tech||0;break;
+}
+m.progress=Math.min(m.target,p);if(m.progress>=m.target)m.done=true;
+});
+}
+function checkDaily(){
+const t=todayKey();
+if(!state.missionDate||state.missionDate!==t){state.missions=makeMissions(state);state.missionDate=t;state.missionStats={income:0,infra:0,research:0,turns:0,trade:0,training:0,tech:0};addLog('مأموریت‌های روزانهٔ تازه در دسترس قرار گرفتند.')}
+if(state.lastLoginDate!==t){const gap=dayDiff(state.lastLoginDate,t);state.streak=gap===1?Math.max(0,state.streak)+1:1;state.lastLoginDate=t;addLog('ورود روزانه ثبت شد؛ زنجیرهٔ حضور: '+fmt(state.streak)+' روز.')}
+trackMissions();
+}
+function updateAchievements(){
+ACHS.forEach(a=>{if(!state.unlocked.includes(a.id)&&a.test(state)){state.unlocked.push(a.id);state.resources.gold+=a.reward;addLog('دستاورد «'+a.title+'» باز شد؛ '+fmt(a.reward)+' طلا دریافت شد.');toast('دستاورد جدید: '+a.title)}})
+}
+function updateQuestProgress(){trackMissions();updateAchievements()}
+function showToast(t){toast(t)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+function switchScreen(id){$$('.screen').forEach(x=>x.classList.remove('active'));$(id).classList.add('active')}
+function showIntro(){
+const intro=$('#intro');if(sessionStorage.getItem('wd_intro_seen')){intro.classList.add('hide');return}
+setTimeout(()=>{if(!intro.classList.contains('hide'))finishIntro()},3900);
+}
+function finishIntro(){sessionStorage.setItem('wd_intro_seen','1');$('#intro').classList.add('hide');startAmbience()}
+function startAmbience(){
+if(!state||!state.settings.music||audioStarted)return;
+try{
+const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const master=audioCtx.createGain();master.gain.value=(state.settings.volume||35)/350;master.connect(audioCtx.destination);
+const notes=[110,164.81,220,146.83];musicNodes=[];
+notes.forEach((f,i)=>{const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();osc.type=i===0?'triangle':'sine';osc.frequency.value=f;filter.type='lowpass';filter.frequency.value=450;gain.gain.value=i===0?.12:.045;osc.connect(filter);filter.connect(gain);gain.connect(master);osc.start();musicNodes.push({osc,gain,master})});
+audioStarted=true;
+}catch(e){}
+}
+function stopAmbience(){if(musicNodes){musicNodes.forEach(n=>{try{n.osc.stop()}catch(e){}});musicNodes=null}audioStarted=false}
+function sfx(freq,duration){
+if(!state||!state.settings.sfx)return;
+try{const C=window.AudioContext||window.webkitAudioContext;if(!audioCtx)audioCtx=new C();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(80,freq*.55),audioCtx.currentTime+duration);g.gain.setValueAtTime(.055,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}
+}
+function countryCard(c,active){
+return '<button class="country-card '+(active?'selected':'')+'" data-act="selectCountry" data-id="'+c.id+'" style="--accent:'+c.accent+'"><div class="cc-top"><span class="flag-chip">'+c.flag.map(col=>'<i style="background:'+col+'"></i>').join('')+'</span><span style="font-size:9px;color:#84949d">قدرت '+fmt(c.power)+'</span></div><strong>'+c.name+'</strong><small>'+c.region+' · اقتصاد '+fmt(c.economy)+'</small><div class="country-bars"><i style="width:'+c.eco+'%;"></i><i style="width:'+c.tech+'%;opacity:.45"></i></div></button>';
+}
+function renderCountrySelect(){
+$('#countryGrid').innerHTML=countrySeed.slice().sort((a,b)=>b.power-a.power).map(c=>countryCard(c,selectedCountry===c.id)).join('');
+}
+function createGame(id){
+if(state&&!confirm('شروع بازی جدید، ذخیرهٔ فعلی را جایگزین می‌کند. ادامه می‌دهی؟'))return;
+selectedCountry=id;state=freshState(id);checkDaily();saveGame(true);switchScreen('#gameScreen');activeNav='home';closePanel();renderAll();toast('کشور '+country().name+' آمادهٔ آغاز یک عصر تازه است.');startAmbience();sfx(440,.18);
+}
+function continueGame(){
+if(!state){toast('ذخیره‌ای برای ادامه پیدا نشد.');return}
+checkDaily();saveGame(true);switchScreen('#gameScreen');activeNav='home';renderAll();toast('به جهان خود بازگشتی.');startAmbience();
+}
+function openMenu(){switchScreen('#menuScreen');closePanel();stopAuto()}
+function goSection(view){
+if(!state){if(view==='missions'||view==='rewards'||view==='achievements'||view==='ranking'||view==='settings'||view==='guide'||view==='about'){state=null;return openMenuInfo(view)}return}
+activeNav=['home','world','economy','command','menu'].includes(view)?view:'';
+$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.nav===view));
+if(view==='menu'){openMenu();return}
+if(view==='world'){closePanel();mapSelected=null;$('#mapSide').classList.remove('show');renderMap();return}
+openPanel(view);
+}
+function openPanel(view){
+if(!state)return;
+$('#gamePanel').classList.add('open');state.view=view;renderPanel(view);
+}
+function closePanel(){$('#gamePanel').classList.remove('open')}
+function openMenuInfo(view){
+const title={missions:'مأموریت‌ها',rewards:'جوایز روزانه',achievements:'دستاوردها',ranking:'رتبه‌بندی جهان',settings:'تنظیمات',guide:'راهنمای بازی',about:'درباره بازی'}[view]||'اطلاعات';
+modal(title,menuInfoContent(view),[{label:'بازگشت',kind:'gold',run:()=>closeModal()}]);
+}
+function renderAll(){renderHeader();renderMap();renderPanel(state.view||'home');$$('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.nav===activeNav));}
+function renderHeader(){
+if(!state)return;const c=country();
+$('#topCountryName').textContent=c.name;$('#topTurn').textContent='دور '+fmt(state.turn)+' · سال '+fmt(state.year);$('#topFlag').innerHTML=c.flag.map(col=>'<i style="background:'+col+'"></i>').join('');
+const resources=[['gold','طلا','coin'],['budget','بودجه','bank'],['food','غذا','food'],['energy','انرژی','energy'],['materials','مواد','material'],['knowledge','دانش','knowledge']];
+$('#topResources').innerHTML=resources.map(([k,n,ic])=>'<div class="resource-pill">'+icon(ic)+'<b>'+fmt(state.resources[k])+'</b><small>'+n+'</small></div>').join('');
+}
+function panelHeader(title,sub){$('#panelTitle').textContent=title;$('#panelSubtitle').textContent=sub||'مرکز فرماندهی و مدیریت'}
+function statBox(label,val,sub,percent){return '<div class="stat-box"><small>'+label+'</small><strong>'+val+'</strong>'+(percent!==undefined?'<div class="progress"><i style="width:'+clamp(percent,0,100)+'%"></i></div>':'')+(sub?'<em>'+sub+'</em>':'')+'</div>'}
+function itemRow(title,desc,meta,button){return '<div class="item-row"><div class="item-main"><strong>'+title+'</strong><small>'+desc+'</small></div><div class="item-meta"><b>'+meta+'</b>'+button+'</div></div>'}
+function renderPanel(view){
+if(!state)return;let html='';const c=country();
+switch(view){
+case'home':
+panelHeader('گزارش کشور','وضعیت ملی · دور '+fmt(state.turn));
+html='<div class="notice"><strong>فرماندهی عالی،</strong> کشور '+c.name+' در مسیر توسعه قرار دارد. هر دور، اقتصاد و کشورهای رقیب شبیه‌سازی می‌شوند.</div><div class="section-label">شاخص‌های ملی</div><div class="stat-grid">'+statBox('قدرت کل',fmt(calcPower(state))+'/۱۰۰','رتبهٔ راهبردی',calcPower(state))+statBox('ثبات داخلی',fmt(state.nation.stability)+'٪','اعتماد و انسجام ملی',state.nation.stability)+statBox('آمادگی نیروها',fmt(state.units.readiness)+'٪','ظرفیت سازمانی',state.units.readiness)+statBox('فناوری',fmt(state.nation.technology)+'/۱۰۰','سطح نوآوری کشور',state.nation.technology)+'</div><div class="section-label">خلاصهٔ اقتصاد</div><div class="stat-grid">'+statBox('درآمد هر دور',fmt(calcIncome()),'درآمد ناخالص')+statBox('هزینه هر دور',fmt(calcCosts()),'هزینه جاری')+statBox('تراز بودجه',fmt(netIncome()),'پس از هزینه‌های جاری')+statBox('سطح فرمانروایی',fmt(state.level),'امتیاز تجربه '+fmt(state.xp))+'</div><div class="section-label">اقدامات سریع</div><div class="action-row"><button class="action-btn" data-act="openEconomy">توسعه اقتصاد</button><button class="action-btn" data-act="openCommand">فرماندهی و آموزش</button></div><div class="section-label">آخرین گزارش‌ها</div>'+renderLogs(4);
+break;
+case'economy':
+panelHeader('اقتصاد و بودجه','مدیریت منابع و زیرساخت‌های ملی');
+html='<div class="stat-grid">'+statBox('درآمد خالص',fmt(netIncome()),'در هر دور')+statBox('تولید غذا',fmt(70+state.infra.agriculture*24),'در هر دور')+statBox('تولید انرژی',fmt(45+state.infra.energy*22),'در هر دور')+statBox('تولید مواد اولیه',fmt(24+state.infra.industry*8),'در هر دور')+'</div><div class="section-label">منابع خزانه</div><div class="stat-grid">'+statBox('طلا',fmt(state.resources.gold),'ذخیرهٔ قابل استفاده')+statBox('بودجه',fmt(state.resources.budget),'اعتبار مالی')+statBox('غذا',fmt(state.resources.food),'ذخیرهٔ راهبردی')+statBox('انرژی',fmt(state.resources.energy),'ظرفیت عملیاتی')+statBox('مواد اولیه',fmt(state.resources.materials),'منابع ساخت‌وساز')+statBox('دانش',fmt(state.resources.knowledge),'سرمایهٔ پژوهشی')+'</div><div class="section-label">پروژه‌های توسعه</div>'+INFRA.map(i=>{const lv=state.infra[i.id],cost=Math.round(i.base*Math.pow(1.38,lv-1)),mat=Math.round(i.materials*Math.pow(1.3,lv-1));return itemRow(i.name,i.desc+' · سطح فعلی '+fmt(lv),fmt(cost)+' طلا','<button class="mini-btn" data-act="upgradeInfra" data-id="'+i.id+'">ارتقا · '+fmt(mat)+' مواد</button>')}).join('')+'<div class="notice">پروژه‌ها درآمد، تولید منابع و سرعت پیشرفت کشور را در دورهای بعد تغییر می‌دهند.</div>';
+break;
+case'command':
+panelHeader('فرماندهی و آموزش','آمادگی، سازماندهی و توسعهٔ فناوری');
+html='<div class="stat-grid">'+statBox('آمادگی کل',fmt(state.units.readiness)+'٪','شاخص آمادگی',state.units.readiness)+statBox('ظرفیت سازمانی',fmt(state.units.capacity),'گروه‌های قابل پشتیبانی')+statBox('نیروهای زمینی',fmt(state.units.ground),'سطح سازماندهی')+statBox('دانش فناوری',fmt(state.nation.technology),'شاخص ملی')+'</div><div class="section-label">مرکز آموزش</div><div class="notice">آموزش‌ها کاملاً انتزاعی و بازی‌محورند؛ هر دوره، آمادگی و ظرفیت سازمانی را افزایش می‌دهد.</div>'+itemRow('دورهٔ آموزش پایه','افزایش آمادگی نیروها و تجربهٔ سازمانی','۱۲۰ طلا','<button class="mini-btn" data-act="train" data-id="basic">آغاز دوره</button>')+itemRow('برنامهٔ آموزش پیشرفته','افزایش بیشتر آمادگی و ظرفیت','۲۱۰ طلا','<button class="mini-btn" data-act="train" data-id="advanced">آغاز دوره</button>')+itemRow('بازآرایی سازمانی','افزایش ظرفیت و کاهش هزینهٔ نگهداری','۱۶۰ بودجه','<button class="mini-btn" data-act="train" data-id="reform">اجرا</button>')+'<div class="section-label">مسیرهای فناوری</div>'+TECH.map(t=>itemRow(t.name,t.desc+' · سطح '+fmt(state.tech[t.id]),fmt(Math.round(t.base*Math.pow(1.4,state.tech[t.id]-1)))+' دانش','<button class="mini-btn" data-act="research" data-id="'+t.id+'">پژوهش</button>')).join('');
+break;
+case'diplomacy':
+panelHeader('دیپلماسی جهانی','روابط خارجی و توافق‌های بین‌المللی');
+html='<div class="notice">روابط دیپلماتیک بر احتمال توافق، تجارت و همکاری اثر می‌گذارد. تصمیم‌های هوش مصنوعی نیز در هر دور به‌روزرسانی می‌شوند.</div><div class="stat-grid">'+statBox('متحدان',fmt(state.alliances.length),'پیمان‌های فعال')+statBox('شرکای تجاری',fmt(state.tradePartners.length),'توافق‌های اقتصادی')+'</div><div class="section-label">کشورهای جهان</div>'+state.countries.filter(x=>x.id!==state.countryId).sort((a,b)=>(state.relations[b.id]||0)-(state.relations[a.id]||0)).map(x=>{const rel=state.relations[x.id]||0,tag=state.alliances.includes(x.id)?'متحد':state.tradePartners.includes(x.id)?'شریک تجاری':rel>50?'دوستانه':rel< -30?'تنش بالا':'عادی';return itemRow(x.name,x.region+' · '+tag,'رابطه '+fmt(rel),'<button class="mini-btn" data-act="countryInfo" data-id="'+x.id+'">بررسی</button>')}).join('');
+break;
+case'missions':
+panelHeader('مأموریت‌های روزانه','۵ هدف تازه · تغییر در روز محلی دستگاه');
+html='<div class="notice"><strong>چرخهٔ امروز:</strong> '+state.missions.length+' مأموریت فعال. با انجام اقدام‌های واقعی، پیشرفت ثبت می‌شود و جایزه قابل دریافت خواهد بود.</div>'+state.missions.map(m=>'<div class="mission-card"><div class="mission-top"><strong>'+m.title+'</strong><small>'+m.difficulty+'</small></div><p>'+m.desc+'</p><div class="progress"><i style="width:'+Math.min(100,m.progress/m.target*100)+'%"></i></div><div class="mission-foot"><span>'+fmt(m.progress)+' / '+fmt(m.target)+'</span><span>جایزه: '+rewardText(m.reward)+'</span></div>'+(m.done?'<div class="action-row"><button class="action-btn green full" data-act="claimMission" data-id="'+m.id+'" '+(m.claimed?'disabled':'')+'>'+(m.claimed?'جایزه دریافت شده':'دریافت جایزه')+'</button></div>':'')+'</div>').join('')+'<div class="section-label">چالش هفتگی</div><div class="mission-card"><div class="mission-top"><strong>سازندهٔ نظم نوین</strong><small>هفتگی</small></div><p>در ۷ دور، حداقل ۳ زیرساخت و ۲ فناوری ارتقا بده.</p><div class="progress"><i style="width:'+Math.min(100,(state.weekly.progress||0)/5*100)+'%"></i></div><div class="mission-foot"><span>پیشرفت: '+fmt(state.weekly.progress||0)+' / ۵</span><span>جایزه: ۷۰۰ طلا</span></div><button class="action-btn full" data-act="weeklyClaim" '+((state.weekly.progress||0)>=5&&!state.weekly.claimed?'':'disabled')+'>دریافت پاداش هفتگی</button></div>';
+break;
+case'rewards':
+panelHeader('جوایز حضور روزانه','ورود پیوسته · پاداش هفت‌روزه');
+const dayIndex=((Math.max(1,state.streak)-1)%7),claimed=state.lastClaimDate===todayKey();
+html='<div class="notice"><strong>'+fmt(state.streak)+' روز حضور پیوسته</strong> · '+(claimed?'پاداش امروز دریافت شده است.':'پاداش روز '+fmt(dayIndex+1)+' آمادهٔ دریافت است.')+'</div><div class="reward-grid">'+DAY_REWARDS.map((d,i)=>'<div class="reward-day '+(claimed&&i===dayIndex?'done':i===dayIndex?'today':i<dayIndex?'done':'future')+'"><b>روز '+fmt(i+1)+'</b><small>'+d.label+'</small><small>'+d.desc+'</small></div>').join('')+'</div><div class="action-row"><button class="gold-btn" style="width:100%" data-act="claimDaily" '+(claimed?'disabled':'')+'>'+(claimed?'پاداش امروز دریافت شده':'دریافت جایزهٔ امروز')+'</button></div><div class="notice">روزها با تاریخ محلی دستگاه محاسبه می‌شوند. از دست رفتن یک روز، زنجیره را از نو آغاز می‌کند.</div>';
+break;
+case'achievements':
+panelHeader('تالار افتخارات','دستاوردهای بازشده و اهداف بعدی');
+html='<div class="stat-grid">'+statBox('دستاوردهای باز',fmt(state.unlocked.length),'از '+fmt(ACHS.length)+' عنوان')+statBox('امتیاز کل',fmt(state.score+state.level*100),'اعتبار تاریخی')+'</div>'+ACHS.map(a=>{const ok=state.unlocked.includes(a.id);return '<div class="mission-card"><div class="mission-top"><strong>'+a.title+'</strong><small class="'+(ok?'mission-done':'')+'">'+(ok?'باز شده':'قفل')+'</small></div><p>'+a.desc+'</p><div class="mission-foot"><span>پاداش: '+fmt(a.reward)+' طلا</span><span>'+(ok?'ثبت‌شده':'در انتظار')+'</span></div></div>'}).join('');
+break;
+case'ranking':
+panelHeader('رتبه‌بندی جهان','مقایسهٔ قدرت و توسعهٔ کشورها');
+const rows=state.countries.map(x=>({c:x,p:x.id===state.countryId?calcPower(state):clamp(Math.round(x.power*.44+x.economy*.18+x.tech*.12+x.stability*.12+x.infra*1.3),1,100)})).sort((a,b)=>b.p-a.p);
+html='<div class="notice">این رتبه‌بندی درون بازی است و با پیشرفت کشورها و تصمیم‌های هوش مصنوعی تغییر می‌کند.</div>'+rows.map((r,i)=>'<div class="rank-row"><div class="rank-n">'+fmt(i+1)+'</div><div><strong>'+r.c.name+(r.c.id===state.countryId?' · کشور تو':'')+'</strong><small>'+r.c.region+'</small></div><b>'+fmt(r.p)+' PWR</b></div>').join('');
+break;
+case'settings':
+panelHeader('تنظیمات بازی','کنترل تجربه و عملکرد');
+html='<div class="section-label">صدا</div><div class="item-row"><div class="item-main"><strong>موسیقی پس‌زمینه</strong><small>موسیقی محیطی تولیدشده داخل بازی</small></div><button class="mini-btn" data-act="toggleMusic">'+(state.settings.music?'روشن':'خاموش')+'</button></div><div class="item-row"><div class="item-main"><strong>افکت‌های صوتی</strong><small>صدای انتخاب، اعلان و پاداش</small></div><button class="mini-btn" data-act="toggleSfx">'+(state.settings.sfx?'روشن':'خاموش')+'</button></div><div class="item-row"><div class="item-main"><strong>شدت صدا</strong><small>مقدار فعلی: '+fmt(state.settings.volume)+'٪</small></div><input type="range" min="0" max="100" value="'+state.settings.volume+'" data-setting="volume" style="width:105px;accent-color:#c79b58"></div><div class="section-label">گرافیک و شبیه‌سازی</div><div class="item-row"><div class="item-main"><strong>کیفیت گرافیک</strong><small>جزئیات نقشه و جلوه‌ها</small></div><button class="mini-btn" data-act="quality">'+(state.settings.quality==='high'?'بالا':'اقتصادی')+'</button></div><div class="item-row"><div class="item-main"><strong>کاهش جلوه‌های بصری</strong><small>مناسب دستگاه‌های ضعیف‌تر</small></div><button class="mini-btn" data-act="reduced">'+(state.settings.reduced?'فعال':'غیرفعال')+'</button></div><div class="item-row"><div class="item-main"><strong>سرعت خودکار شبیه‌سازی</strong><small>هر چند ثانیه یک دور اجرا شود</small></div><button class="mini-btn" data-act="speed">×'+fmt(state.settings.speed)+'</button></div><div class="item-row"><div class="item-main"><strong>اجرای خودکار دورها</strong><small>شبیه‌سازی خودکار را روشن یا متوقف کن</small></div><button class="mini-btn" data-act="auto">'+(state.settings.auto?'فعال':'غیرفعال')+'</button></div><div class="section-label">مدیریت ذخیره</div><div class="action-row"><button class="action-btn" data-act="save">ذخیرهٔ دستی</button><button class="action-btn red" data-act="resetSave">حذف ذخیره</button></div>';
+break;
+case'guide':
+panelHeader('راهنمای فرمانروایی','شروع سریع و اصول جهان بازی');
+html='<div class="section-label">چرخهٔ اصلی</div><div class="notice">۱. زیرساخت بساز و درآمد را افزایش بده.<br>۲. منابع را برای آموزش و پژوهش مدیریت کن.<br>۳. با کشورها رابطه بساز و توافق تجاری امضا کن.<br>۴. هر دور، تصمیم‌های هوش مصنوعی و رویدادهای جهانی را بررسی کن.<br>۵. مأموریت‌ها را کامل کن و پاداش بگیر.</div><div class="section-label">منابع</div>'+[['طلا','برای ارتقا و توافق‌ها'],['بودجه','برای هزینه‌های اداری و آموزش'],['غذا','برای پایداری جمعیت و نیروها'],['انرژی','برای تولید و نگهداری زیرساخت'],['مواد اولیه','برای توسعهٔ زیرساخت'],['دانش','برای ارتقای فناوری']].map(x=>itemRow(x[0],x[1],'','')).join('')+'<div class="section-label">ذخیره و آفلاین</div><p style="font-size:10px;line-height:2;color:#96a2a7">پیشرفت در حافظهٔ IndexedDB مرورگر ذخیره می‌شود. بازی به سرور، حساب کاربری یا API نیاز ندارد. موسیقی محیطی و افکت‌ها داخل مرورگر تولید می‌شوند.</p>';
+break;
+case'about':
+panelHeader('درباره بازی','WORLD DOMINION · RISE OF NATIONS');
+html='<div style="text-align:center;padding:24px 12px"><div style="display:inline-grid;place-items:center;width:70px;height:70px;border:1px solid rgba(216,179,107,.5);transform:rotate(45deg);margin:0 0 22px;background:rgba(216,179,107,.07)"><span style="transform:rotate(-45deg);color:#d9b979">'+icon('crown')+'</span></div><div style="font:700 24px Georgia;color:#e9d8b8;letter-spacing:1px">WORLD DOMINION</div><div style="font:10px Georgia;color:#b6935a;letter-spacing:4px;margin-top:8px">RISE OF NATIONS</div><p style="font-size:10px;color:#9aa7ad;line-height:2.2;margin:24px 0">یک تجربهٔ استراتژی جهانی تک‌نفره و آفلاین؛ جایی برای ساختن اقتصاد، توسعهٔ فناوری، دیپلماسی و رقابت کشورها.</p><div style="border-top:1px solid var(--line);padding-top:18px;font-size:13px;color:#e3c994">ساخته‌شده توسط طاها حصارکی</div><div style="font-size:10px;color:#86939b;margin-top:7px">Taha Hesaraki</div><div style="font-size:8px;letter-spacing:2px;color:#66737d;margin-top:22px">INDEPENDENT OFFLINE STRATEGY GAME · 1.0</div></div>';
+break;
+default:
+panelHeader('گزارش کشور','مدیریت جهان');html='<div class="notice">بخش موردنظر انتخاب شد.</div>';
+}
+$('#panelBody').innerHTML=html;
+}
+function renderLogs(count){return state.log.slice(-count).reverse().map(l=>'<div class="log-item"><small>دور '+fmt(l.turn)+'</small><p>'+l.text+'</p></div>').join('')||'<p style="color:#7d8c95;font-size:10px">هنوز گزارشی ثبت نشده است.</p>'}
+function menuInfoContent(view){if(!state)return 'برای دسترسی به این بخش، ابتدا یک کشور انتخاب کن.';return ''}
+function renderSelectedCountry(){
+const el=$('#mapSide');if(!mapSelected||!state){el.classList.remove('show');return}
+const c=state.countries.find(x=>x.id===mapSelected);if(!c){el.classList.remove('show');return}
+const own=c.id===state.countryId,rel=own?100:(state.relations[c.id]||0),power=own?calcPower(state):c.power;
+el.innerHTML='<button class="side-close" data-act="closeCountry">×</button><div class="cc-top"><span class="flag-chip">'+c.flag.map(col=>'<i style="background:'+col+'"></i>').join('')+'</span><span style="font-size:9px;color:#8d9aa1">'+(own?'کشور تحت فرمان':'کشور مستقل')+'</span></div><h3>'+c.name+'</h3><div class="region">'+c.region+'</div><div class="country-stat"><div><small>جمعیت بازی</small><b>'+fmt(c.pop)+'M</b></div><div><small>قدرت کل</small><b>'+fmt(power)+'</b></div><div><small>اقتصاد</small><b>'+fmt(c.economy)+'</b></div><div><small>ثبات</small><b>'+fmt(c.stability)+'٪</b></div></div>'+(own?'<div class="notice">این کشور تحت فرمان توست.</div>':'<div style="font-size:9px;color:#a9b3b6;margin:4px 0 10px">میزان رابطه: <strong style="color:#e7ca8e">'+fmt(rel)+'</strong></div><div class="side-actions"><button data-act="countryInfo" data-id="'+c.id+'">جزئیات</button><button data-act="improveRelation" data-id="'+c.id+'">بهبود رابطه</button></div><div class="side-actions"><button data-act="trade" data-id="'+c.id+'">پیشنهاد تجارت</button><button data-act="alliance" data-id="'+c.id+'">پیشنهاد اتحاد</button></div>');el.classList.add('show');
+}
+function resizeCanvas(){
+['mapCanvas','menuCanvas','introCanvas'].forEach(id=>{const c=document.getElementById(id);if(!c)return;const rect=c.getBoundingClientRect();const dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(1,Math.floor(rect.width*dpr));c.height=Math.max(1,Math.floor(rect.height*dpr));const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0)});
+mapCanvas=$('#mapCanvas');mapCtx=mapCanvas.getContext('2d');renderMap();drawMenuMap();drawIntroMap();
+}
+const landShapes=[
+[[48,85],[76,54],[110,38],[149,43],[178,65],[215,88],[222,126],[194,151],[180,186],[153,204],[129,189],[110,163],[81,154],[57,122]],
+[[206,226],[232,218],[255,234],[276,262],[277,294],[263,332],[248,369],[235,418],[219,443],[207,408],[199,371],[190,325],[188,284]],
+[[438,69],[462,54],[489,60],[510,78],[500,100],[482,111],[456,106],[440,91]],
+[[438,148],[469,137],[497,151],[524,175],[521,207],[509,240],[498,279],[479,320],[461,307],[447,274],[434,234],[424,193]],
+[[500,62],[546,43],[595,42],[641,48],[692,48],[735,63],[779,68],[822,96],[870,125],[885,158],[860,179],[825,194],[787,187],[756,211],[720,206],[683,188],[648,205],[621,177],[587,169],[557,140],[526,124],[503,96]],
+[[790,292],[821,279],[851,287],[882,305],[895,331],[878,358],[848,376],[812,365],[790,341]],
+[[264,28],[293,18],[326,24],[346,48],[334,77],[311,98],[281,84]],
+[[913,215],[928,209],[939,221],[930,235]],[[380,203],[391,195],[402,204],[396,216]]
+];
+function drawMap(){
+if(!mapCanvas||!mapCtx)return;
+const ctx=mapCtx,w=mapCanvas.clientWidth,h=mapCanvas.clientHeight;if(!w||!h)return;
+ctx.clearRect(0,0,w,h);
+const bg=ctx.createRadialGradient(w*.5,h*.45,10,w*.5,h*.5,Math.max(w,h)*.75);bg.addColorStop(0,'#1a2c35');bg.addColorStop(.52,'#0d1a23');bg.addColorStop(1,'#070d14');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ctx.save();
+const scale=Math.min(w/1000,h/500)*mapZoom;ctx.translate(w/2+mapPan.x,h/2+mapPan.y);ctx.scale(scale,scale);ctx.translate(-500,-250);
+ctx.strokeStyle='rgba(114,147,153,.075)';ctx.lineWidth=1/scale;
+for(let x=0;x<=1000;x+=50){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,500);ctx.stroke()}
+for(let y=0;y<=500;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1000,y);ctx.stroke()}
+const sea=ctx.createRadialGradient(500,240,40,500,240,560);sea.addColorStop(0,'rgba(39,81,91,.08)');sea.addColorStop(1,'rgba(2,9,15,.05)');ctx.fillStyle=sea;ctx.fillRect(0,0,1000,500);
+landShapes.forEach((poly,i)=>{ctx.beginPath();poly.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=15;ctx.fillStyle=i%2?'#273a3b':'#304342';ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(152,176,145,.45)';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='rgba(191,177,128,.11)';ctx.lineWidth=5;ctx.stroke()});
+const countries=state?state.countries:countrySeed;
+const points=countries.map(c=>({c,x:c.x,y:c.y}));
+points.forEach(p=>{
+const c=p.c,own=state&&c.id===state.countryId,rel=state?(state.relations[c.id]||0):0;
+const color=own?'#d9b36b':c.accent;
+const radius=own?27:18;
+const seed=hash(c.id);const r=rng(seed);
+ctx.beginPath();for(let j=0;j<9;j++){const a=j*Math.PI*2/9;const rr=radius*(.75+r()*.45);const xx=p.x+Math.cos(a)*rr,yy=p.y+Math.sin(a)*rr*.68;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.closePath();ctx.fillStyle=own?'rgba(216,179,107,.16)':'rgba(144,165,144,.08)';ctx.fill();ctx.strokeStyle=own?'rgba(236,199,131,.72)':'rgba(163,184,162,.23)';ctx.lineWidth=own?1.7:1;ctx.stroke();
+if(state&&state.alliances.includes(c.id)){ctx.beginPath();ctx.arc(p.x,p.y,25,0,Math.PI*2);ctx.strokeStyle='rgba(107,180,145,.45)';ctx.lineWidth=1;ctx.stroke()}
+});
+if(state){
+const me=points.find(p=>p.c.id===state.countryId);
+points.forEach(p=>{if(p.c.id===state.countryId)return;const rel=state.relations[p.c.id]||0;if(state.alliances.includes(p.c.id)){ctx.beginPath();ctx.moveTo(me.x,me.y);ctx.quadraticCurveTo((me.x+p.x)/2,(me.y+p.y)/2-25,p.x,p.y);ctx.strokeStyle='rgba(107,185,146,.24)';ctx.lineWidth=1.1;ctx.setLineDash([5,7]);ctx.stroke();ctx.setLineDash([])}});
+}
+points.forEach(p=>{
+const c=p.c,own=state&&c.id===state.countryId,sel=mapSelected===c.id;
+const col=own?'#f0ca80':c.accent;
+ctx.beginPath();ctx.arc(p.x,p.y,sel?7:own?6:4,0,Math.PI*2);ctx.fillStyle=col;ctx.shadowColor=col;ctx.shadowBlur=sel?18:own?15:7;ctx.fill();ctx.shadowBlur=0;
+ctx.beginPath();ctx.arc(p.x,p.y,sel?12:own?10:7,0,Math.PI*2);ctx.strokeStyle=sel?'rgba(255,227,170,.8)':own?'rgba(242,204,131,.5)':'rgba(210,220,202,.22)';ctx.lineWidth=1;ctx.stroke();
+ctx.font=(own?'bold ':'')+'10px Tahoma';ctx.textAlign='center';ctx.textBaseline='top';ctx.fillStyle=own?'#f3d9a5':'rgba(214,221,210,.75)';ctx.shadowColor='#081018';ctx.shadowBlur=4;ctx.fillText(c.name,p.x,p.y+13);ctx.shadowBlur=0;
+});
+if(mapSelected){const p=points.find(x=>x.c.id===mapSelected);if(p){ctx.beginPath();ctx.arc(p.x,p.y,22,0,Math.PI*2);ctx.strokeStyle='rgba(255,223,164,.8)';ctx.lineWidth=1.2;ctx.stroke()}}
+ctx.restore();
+}
+function drawMenuMap(){
+const c=$('#menuCanvas');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(w*.37,h*.49);const scale=Math.min(w/1000,h/500)*1.22;ctx.scale(scale,scale);ctx.translate(-500,-250);
+landShapes.forEach((poly,i)=>{ctx.beginPath();poly.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=i%2?'#324d4a':'#263e3c';ctx.fill();ctx.strokeStyle='rgba(191,170,123,.3)';ctx.lineWidth=1;ctx.stroke()});
+countrySeed.forEach((c,i)=>{ctx.beginPath();ctx.arc(c.x,c.y,2.1,0,Math.PI*2);ctx.fillStyle=c.accent;ctx.shadowColor=c.accent;ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0});
+for(let i=0;i<32;i++){const c1=countrySeed[i%countrySeed.length],c2=countrySeed[(i*7+4)%countrySeed.length];ctx.beginPath();ctx.moveTo(c1.x,c1.y);ctx.quadraticCurveTo((c1.x+c2.x)/2,(c1.y+c2.y)/2-15,c2.x,c2.y);ctx.strokeStyle='rgba(207,172,111,.12)';ctx.lineWidth=.8;ctx.stroke()}
+ctx.restore();
+}
+function drawIntroMap(){
+const c=$('#introCanvas');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;ctx.clearRect(0,0,w,h);
+const r=Math.min(w,h)*.39,cx=w*.54,cy=h*.49;
+const g=ctx.createRadialGradient(cx-r*.25,cy-r*.3,r*.05,cx,cy,r*1.3);g.addColorStop(0,'rgba(93,126,126,.38)');g.addColorStop(.55,'rgba(27,63,70,.3)');g.addColorStop(1,'rgba(3,10,16,.1)');
+ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(205,174,115,.32)';ctx.lineWidth=1;ctx.stroke();
+ctx.save();ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.clip();ctx.translate(cx-r,cy-r*.5);ctx.scale(r*2/1000,r/250);
+landShapes.forEach(poly=>{ctx.beginPath();poly.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle='rgba(121,151,134,.65)';ctx.fill();ctx.strokeStyle='rgba(221,188,128,.45)';ctx.lineWidth=1.4;ctx.stroke()});
+ctx.restore();
+const time=Date.now()/1000;for(let i=0;i<100;i++){const a=i*2.399+time*.025;const rr=r*(.18+(i%17)/21);const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*.72;ctx.beginPath();ctx.arc(x,y,(i%3)+.35,0,Math.PI*2);ctx.fillStyle='rgba(220,188,125,'+(0.15+(i%5)*.09)+')';ctx.fill()}
+}
+function mapCoords(clientX,clientY){
+const rect=mapCanvas.getBoundingClientRect(),w=rect.width,h=rect.height,scale=Math.min(w/1000,h/500)*mapZoom;
+return{x:(clientX-rect.left-w/2-mapPan.x)/scale+500,y:(clientY-rect.top-h/2-mapPan.y)/scale+250};
+}
+let pointerStart=null,dragged=false;
+$('#mapCanvas').addEventListener('pointerdown',e=>{pointerStart={x:e.clientX,y:e.clientY,panX:mapPan.x,panY:mapPan.y};dragged=false;$('#mapCanvas').setPointerCapture(e.pointerId)});
+$('#mapCanvas').addEventListener('pointermove',e=>{if(!pointerStart)return;const dx=e.clientX-pointerStart.x,dy=e.clientY-pointerStart.y;if(Math.abs(dx)+Math.abs(dy)>5)dragged=true;if(dragged){mapPan.x=pointerStart.panX+dx;mapPan.y=pointerStart.panY+dy;renderMap()}});
+$('#mapCanvas').addEventListener('pointerup',e=>{if(pointerStart&&!dragged){const pt=mapCoords(e.clientX,e.clientY);let best=null,dist=10000;(state?state.countries:countrySeed).forEach(c=>{const d=Math.hypot(c.x-pt.x,(c.y-pt.y)*1.2);if(d<dist){best=c;dist=d}});if(best&&dist<35/mapZoom){mapSelected=best.id;renderSelectedCountry();renderMap();sfx(530,.08)}}pointerStart=null});
+$('#mapCanvas').addEventListener('wheel',e=>{e.preventDefault();mapZoom=clamp(mapZoom*(e.deltaY<0?1.12:.9),.75,2.4);renderMap()},{passive:false});
+function doZoom(n){mapZoom=clamp(mapZoom*n,.7,2.7);renderMap()}
+function nextTurn(){
+if(!state)return;
+state.turn++;if(state.turn%4===0)state.year++;
+const inc=calcIncome(),cost=calcCosts(),net=inc-cost;
+adjust('gold',net);adjust('budget',Math.max(0,Math.round(45+state.infra.trade*8-state.infra.education*3)));
+adjust('food',Math.round(55+state.infra.agriculture*24-state.nation.population*.35));
+adjust('energy',Math.round(35+state.infra.energy*20-state.infra.industry*5));
+adjust('materials',Math.round(12+state.infra.industry*8));
+adjust('knowledge',Math.round(5+state.infra.education*8));
+state.nation.stability=clamp(state.nation.stability+(net>=0?1:-2)+(state.nation.population>80?-1:0),25,100);
+state.nation.readiness=clamp(state.units.readiness,0,100);
+state.missionStats.turns++;
+state.score+=Math.max(4,Math.round(calcPower(state)/6));
+simulateAI();maybeEvent();updateQuestProgress();state.weekly.progress=Math.min(5,(state.weekly.progress||0)+(state.turn%2===0?1:0));
+addLog('دور '+fmt(state.turn)+' کامل شد؛ تراز اقتصادی '+(net>=0?'+':'')+fmt(net)+' طلا بود.');
+renderAll();saveGame(true);sfx(330,.12);
+}
+function simulateAI(){
+const rand=rng(hash(state.id+':'+state.turn+':ai'));
+state.countries.forEach(c=>{
+if(c.id===state.countryId)return;
+const roll=rand();c.economy=clamp(c.economy+(roll>.42?1:roll<.12?-1:0),20,100);c.stability=clamp(c.stability+(rand()>.62?1:rand()<.13?-2:0),20,98);c.tech=clamp(c.tech+(rand()>.57?1:0),20,100);
+if(rand()>.78)c.power=clamp(c.power+1,20,100);
+if(state.relations[c.id]!==undefined&&state.relations[c.id]>55&&!state.alliances.includes(c.id)&&rand()>.93){state.alliances.push(c.id);addLog('کشور '+c.name+' پیمان همکاری را پیشنهاد کرد و به متحدان پیوست.')}
+if(state.relations[c.id]!==undefined&&state.relations[c.id]<-70&&rand()>.95){state.relations[c.id]+=8;addLog('کشور '+c.name+ ' برای کاهش تنش، پیام دیپلماتیک ارسال کرد.')}
+});
+}
+function maybeEvent(){
+if(state.turn%3!==0||state.pendingEvent)return;
+const rand=rng(hash(state.id+':event:'+state.turn));if(rand()>.72)return;
+const events=[
+{title:'رونق بازارهای منطقه‌ای',desc:'افزایش تقاضای جهانی فرصتی برای رشد صادرات ایجاد کرده است.',choices:[{label:'سرمایه‌گذاری در صادرات',desc:'هزینهٔ بودجه و افزایش درآمد آینده',run:()=>{if(trySpend({budget:90})){state.infra.trade++;state.resources.gold+=180;addLog('از فرصت رونق بازار برای توسعهٔ تجارت استفاده شد.')}}},{label:'ذخیرهٔ سود کوتاه‌مدت',desc:'دریافت درآمد فوری',run:()=>{state.resources.gold+=260;state.nation.stability=clamp(state.nation.stability+1,0,100);addLog('سود بازار به خزانه منتقل شد.')}}]},
+{title:'چالش زنجیرهٔ تأمین',desc:'اختلال در شبکهٔ تأمین، هزینهٔ تولید را افزایش داده است.',choices:[{label:'حمایت از تولیدکنندگان',desc:'هزینهٔ طلا، حفظ ثبات',run:()=>{if(trySpend({gold:170,budget:80})){state.nation.stability=clamp(state.nation.stability+4,0,100);addLog('با حمایت مالی، زنجیرهٔ تأمین تثبیت شد.')}}},{label:'مدیریت مصرف منابع',desc:'کاهش ذخیرهٔ انرژی و غذا',run:()=>{adjust('energy',-80);adjust('food',-50);state.nation.stability=clamp(state.nation.stability-1,0,100);addLog('مصرف منابع برای عبور از اختلال مدیریت شد.')}}]},
+{title:'ابتکار علمی ملی',desc:'گروهی از پژوهشگران برای یک طرح نوآورانه درخواست پشتیبانی کرده‌اند.',choices:[{label:'تأمین مالی پژوهش',desc:'هزینهٔ دانش و بودجه، افزایش فناوری',run:()=>{if(trySpend({budget:100,knowledge:25})){state.tech.strategic++;state.nation.technology=clamp(state.nation.technology+4,0,100);state.missionStats.tech=(state.missionStats.tech||0)+1;addLog('طرح علمی با موفقیت به برنامهٔ ملی اضافه شد.')}}},{label:'سرمایه‌گذاری محدود',desc:'پاداش دانش کمتر، بدون هزینه',run:()=>{state.resources.knowledge+=25;addLog('پژوهشگران کمک‌هزینهٔ محدود دریافت کردند.')}}]},
+{title:'درخواست همکاری منطقه‌ای',desc:'چند کشور برای یک پروژهٔ مشترک اقتصادی اعلام آمادگی کرده‌اند.',choices:[{label:'میزبانی نشست همکاری',desc:'هزینهٔ بودجه و افزایش روابط',run:()=>{if(trySpend({budget:120})){const target=state.countries.find(c=>c.id!==state.countryId&&!(state.relations[c.id]>55));if(target)state.relations[target.id]=clamp((state.relations[target.id]||0)+20,-100,100);state.nation.influence+=4;addLog('نشست همکاری منطقه‌ای برگزار شد.')}}},{label:'ارسال ناظر',desc:'دریافت دانش و اطلاعات',run:()=>{state.resources.knowledge+=30;state.nation.influence+=2;addLog('ناظران ملی در نشست منطقه‌ای شرکت کردند.')}}]}
+];
+const ev=events[Math.floor(rand()*events.length)];state.pendingEvent={title:ev.title,desc:ev.desc,choices:ev.choices.map(c=>({label:c.label,desc:c.desc}))};window._pendingEventActions=ev.choices.map(c=>c.run);
+showEventModal(ev);
+}
+function showEventModal(ev){
+modal(ev.title,ev.desc,ev.choices.map((c,i)=>({label:c.label,kind:i===0?'gold':'normal',run:()=>{c.run();state.pendingEvent=null;closeModal();updateQuestProgress();renderAll();saveGame(true)}})),false);
+}
+function modal(title,body,buttons,closable=true){
+const host=$('#modalHost');host.innerHTML='<div class="modal-shade"><div class="modal"><h2>'+title+'</h2><p>'+body+'</p><div class="modal-actions">'+buttons.map((b,i)=>'<button class="'+(b.kind==='gold'?'gold-btn':'action-btn')+'" data-modal="'+i+'">'+b.label+'</button>').join('')+'</div></div></div>';
+host._buttons=buttons;if(closable){host.querySelector('.modal-shade').addEventListener('click',e=>{if(e.target.classList.contains('modal-shade'))closeModal()})}
+host.querySelectorAll('[data-modal]').forEach(b=>b.addEventListener('click',()=>{const item=host._buttons[Number(b.dataset.modal)];if(item&&item.run)item.run()}));
+}
+function closeModal(){$('#modalHost').innerHTML=''}
+function doUpgrade(id){
+const item=INFRA.find(x=>x.id===id);if(!item)return;const lv=state.infra[id],gold=Math.round(item.base*Math.pow(1.38,lv-1)),mat=Math.round(item.materials*Math.pow(1.3,lv-1));
+if(!trySpend({gold:gold,materials:mat}))return;
+state.infra[id]++;state.missionStats.infra++;state.weekly.progress=Math.min(5,(state.weekly.progress||0)+1);gainXP(30);addLog(item.name+' به سطح '+fmt(state.infra[id])+' ارتقا یافت.');updateQuestProgress();renderAll();saveGame(true);toast('زیرساخت با موفقیت ارتقا یافت.');sfx(620,.15);
+}
+function doResearch(id){
+const t=TECH.find(x=>x.id===id);if(!t)return;const cost=Math.round(t.base*Math.pow(1.4,state.tech[id]-1));
+if(!trySpend({knowledge:cost,budget:45}))return;
+state.tech[id]++;state.nation.technology=clamp(state.nation.technology+3,0,100);if(id==='defense')state.nation.stability=clamp(state.nation.stability+1,0,100);if(id==='strategic')state.nation.influence+=2;
+state.missionStats.research++;state.missionStats.tech=(state.missionStats.tech||0)+3;state.weekly.progress=Math.min(5,(state.weekly.progress||0)+1);gainXP(40);addLog('فناوری «'+t.name+'» به سطح '+fmt(state.tech[id])+' رسید.');updateQuestProgress();renderAll();saveGame(true);toast('پژوهش با موفقیت تکمیل شد.');sfx(720,.16);
+}
+function doTrain(kind){
+if(kind==='basic'){if(!trySpend({gold:120,food:50}))return;state.units.readiness=clamp(state.units.readiness+8,0,100);state.units.ground++;state.units.capacity++}
+else if(kind==='advanced'){if(!trySpend({gold:210,food:100,energy:35}))return;state.units.readiness=clamp(state.units.readiness+16,0,100);state.units.ground+=2;state.units.capacity++}
+else{if(!trySpend({budget:160,knowledge:15}))return;state.units.capacity+=2;state.units.readiness=clamp(state.units.readiness+5,0,100);state.nation.stability=clamp(state.nation.stability+2,0,100)}
+state.nation.readiness=state.units.readiness;state.missionStats.training=state.units.readiness;gainXP(22);addLog('برنامهٔ آموزشی و سازمانی تکمیل شد؛ آمادگی به '+fmt(state.units.readiness)+'٪ رسید.');updateQuestProgress();renderAll();saveGame(true);toast('آمادگی کشور افزایش یافت.');sfx(550,.12);
+}
+function countryAction(kind,id){
+const c=state.countries.find(x=>x.id===id);if(!c||id===state.countryId)return;let rel=state.relations[id]||0;
+if(kind==='improveRelation'){if(!trySpend({budget:65,gold:35}))return;state.relations[id]=clamp(rel+12,-100,100);state.nation.influence+=1;addLog('روابط با '+c.name+' بهبود یافت.');toast('روابط دیپلماتیک بهبود پیدا کرد.')}
+if(kind==='trade'){
+if(state.tradePartners.includes(id)){toast('توافق تجاری با این کشور فعال است.');return}
+if(rel<10){toast('ابتدا روابط را بهبود بده؛ اعتماد کافی نیست.');return}
+if(!trySpend({budget:90}))return;const chance=clamp(.42+rel/180+c.economy/350,.2,.9),r=rng(hash(state.id+id+state.turn))();
+if(r<chance){state.tradePartners.push(id);state.relations[id]=clamp(rel+10,-100,100);state.missionStats.trade++;state.resources.gold+=110;addLog('توافق تجاری با '+c.name+' امضا شد.');toast('توافق تجاری پذیرفته شد.')}
+else{state.relations[id]=clamp(rel-3,-100,100);addLog('پیشنهاد تجاری به '+c.name+' پذیرفته نشد.');toast('پیشنهاد تجاری رد شد.')}
+}
+if(kind==='alliance'){
+if(state.alliances.includes(id)){toast('این کشور هم‌اکنون متحد توست.');return}
+if(rel<30){toast('برای پیشنهاد اتحاد، رابطه را به ۳۰ یا بیشتر برسان.');return}
+if(!trySpend({budget:140,knowledge:25}))return;const chance=clamp(.2+rel/120+(calcPower(state)-c.power)/250,.12,.87),r=rng(hash(state.id+id+state.turn+'ally'))();
+if(r<chance){state.alliances.push(id);state.relations[id]=clamp(rel+18,-100,100);addLog('پیمان همکاری راهبردی با '+c.name+' شکل گرفت.');toast('پیمان همکاری امضا شد.')}
+else{state.relations[id]=clamp(rel-5,-100,100);addLog('پیشنهاد اتحاد به '+c.name+' رد شد.');toast('پیشنهاد اتحاد پذیرفته نشد.')}
+}
+updateQuestProgress();renderAll();renderSelectedCountry();saveGame(true);
+}
+function claimMission(id){
+const m=state.missions.find(x=>x.id===id);if(!m||!m.done||m.claimed)return;m.claimed=true;applyReward(m.reward);state.score+=40;addLog('جایزهٔ مأموریت «'+m.title+'» دریافت شد.');renderPanel('missions');renderHeader();saveGame(true);toast('پاداش مأموریت دریافت شد.');sfx(800,.15);
+}
+function claimDaily(){
+if(state.lastClaimDate===todayKey()){toast('پاداش امروز قبلاً دریافت شده است.');return}
+const index=(Math.max(1,state.streak)-1)%7,r=DAY_REWARDS[index];applyReward(r.r);state.lastClaimDate=todayKey();state.score+=60;addLog('جایزهٔ روز '+fmt(index+1)+' حضور روزانه دریافت شد.');renderPanel('rewards');renderHeader();saveGame(true);toast('جایزهٔ حضور روزانه دریافت شد.');sfx(850,.18);
+}
+function claimWeekly(){if((state.weekly.progress||0)<5||state.weekly.claimed)return;state.weekly.claimed=true;state.resources.gold+=700;state.resources.knowledge+=55;gainXP(70);addLog('جایزهٔ چالش هفتگی دریافت شد.');renderPanel('missions');renderHeader();saveGame(true)}
+function toggleSetting(k){state.settings[k]=!state.settings[k];if(k==='music'){if(state.settings.music)startAmbience();else stopAmbience()}renderPanel('settings');saveGame(true)}
+function runAuto(){
+stopAuto();if(!state||!state.settings.auto)return;autoTimer=setInterval(()=>{if(state&&$('#gameScreen').classList.contains('active'))nextTurn()},Math.max(12000,50000/state.settings.speed));
+}
+function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null}}
+function handleAction(act,id){
+if(act==='skipIntro'){finishIntro();return}
+if(act==='newGame'){selectedCountry=state?state.countryId:'ir';renderCountrySelect();switchScreen('#selectScreen');return}
+if(act==='countrySelect'){selectedCountry=state?state.countryId:'ir';renderCountrySelect();switchScreen('#selectScreen');return}
+if(act==='selectCountry'){selectedCountry=id;renderCountrySelect();return}
+if(act==='startSelected'){createGame(selectedCountry);return}
+if(act==='continue'){if(state)continueGame();else toast('هنوز ذخیره‌ای وجود ندارد.');return}
+if(act==='backMenu'){openMenu();return}
+if(act==='missions'||act==='rewards'||act==='achievements'||act==='ranking'||act==='settings'||act==='guide'||act==='about'){if(state){switchScreen('#gameScreen');openPanel(act);return}openMenuInfo(act);return}
+if(act==='endTurn'){nextTurn();return}
+if(act==='zoomIn'){doZoom(1.16);return}
+if(act==='zoomOut'){doZoom(.86);return}
+if(act==='resetMap'){mapZoom=1;mapPan={x:0,y:0};renderMap();return}
+if(act==='closePanel'){closePanel();return}
+if(act==='closeCountry'){mapSelected=null;renderSelectedCountry();return}
+if(act==='openEconomy'){openPanel('economy');return}
+if(act==='openCommand'){openPanel('command');return}
+if(act==='upgradeInfra'){doUpgrade(id);return}
+if(act==='research'){doResearch(id);return}
+if(act==='train'){doTrain(id);return}
+if(act==='countryInfo'){mapSelected=id;renderSelectedCountry();openPanel('diplomacy');return}
+if(act==='improveRelation'||act==='trade'||act==='alliance'){countryAction(act,id);return}
+if(act==='claimMission'){claimMission(id);return}
+if(act==='claimDaily'){claimDaily();return}
+if(act==='weeklyClaim'){claimWeekly();return}
+if(act==='toggleMusic'||act==='toggleSfx'){toggleSetting(act==='toggleMusic'?'music':'sfx');return}
+if(act==='quality'){state.settings.quality=state.settings.quality==='high'?'low':'high';renderPanel('settings');renderMap();saveGame(true);return}
+if(act==='reduced'){state.settings.reduced=!state.settings.reduced;renderPanel('settings');saveGame(true);return}
+if(act==='speed'){state.settings.speed=state.settings.speed===1?2:state.settings.speed===2?4:1;renderPanel('settings');runAuto();saveGame(true);return}
+if(act==='auto'){state.settings.auto=!state.settings.auto;renderPanel('settings');runAuto();saveGame(true);return}
+if(act==='save'){saveGame(false);return}
+if(act==='resetSave'){modal('حذف ذخیرهٔ بازی','تمام پیشرفت این جهان حذف خواهد شد. این عملیات برگشت‌پذیر نیست.',[{label:'انصراف',run:closeModal},{label:'حذف ذخیره',kind:'gold',run:async()=>{try{const db=await openDB();await new Promise(res=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(SAVE_KEY);tx.oncomplete=res;tx.onerror=res})}catch(e){}try{localStorage.removeItem('wd_fallback')}catch(e){}state=null;closeModal();openMenu();toast('ذخیره حذف شد.')}}]);return}
+}
+document.addEventListener('click',e=>{
+const nav=e.target.closest('[data-nav]');if(nav){goSection(nav.dataset.nav);return}
+const btn=e.target.closest('[data-act]');if(btn){handleAction(btn.dataset.act,btn.dataset.id);return}
+});
+$('#panelBody').addEventListener('input',e=>{if(e.target.dataset.setting==='volume'){state.settings.volume=Number(e.target.value);if(musicNodes&&audioCtx)musicNodes.forEach(n=>n.master.gain.setTargetAtTime(state.settings.volume/350,audioCtx.currentTime,.12));$('#panelBody').querySelector('.item-row input').parentElement.querySelector('.item-main small').textContent='مقدار فعلی: '+fmt(state.settings.volume)+'٪';saveGame(true)}});
+window.addEventListener('resize',()=>{resizeCanvas()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state)saveGame(true)});
+window.addEventListener('beforeunload',()=>{if(state){try{localStorage.setItem('wd_quick_backup',JSON.stringify(state))}catch(e){}}});
+async function init(){
+const saved=await loadSave();if(saved){state=saved;checkDaily()}
+$('#iconContinue').parentElement.disabled=!state;
+$('#iconContinue').parentElement.style.opacity=state?1:.45;
+resizeCanvas();showIntro();
+if(state){renderAll();runAuto()}
+if(!state){$('#topResources').innerHTML='';}
+}
+init();
+})();
+</script>
+</body>
+</html>
