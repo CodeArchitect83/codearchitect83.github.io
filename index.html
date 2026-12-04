@@ -376,7 +376,7 @@ panelHeader('گزارش کشور','مدیریت جهان');html='<div class="not
 $('#panelBody').innerHTML=html;
 }
 function renderLogs(count){return state.log.slice(-count).reverse().map(l=>'<div class="log-item"><small>دور '+fmt(l.turn)+'</small><p>'+l.text+'</p></div>').join('')||'<p style="color:#7d8c95;font-size:10px">هنوز گزارشی ثبت نشده است.</p>'}
-function menuInfoContent(view){if(!state)return 'برای دسترسی به این بخش، ابتدا یک کشور انتخاب کن.';return ''}
+function menuInfoContent(view){if(state)return '';const copy={missions:'مأموریت‌های روزانه پس از انتخاب کشور ساخته می‌شوند و هر روز بر اساس تاریخ محلی تغییر می‌کنند.',rewards:'چرخهٔ حضور روزانه پس از آغاز نخستین جهان فعال می‌شود و وضعیت آن در ذخیره نگهداری خواهد شد.',achievements:'دستاوردها با پیشرفت واقعی در اقتصاد، فناوری و دیپلماسی باز می‌شوند.',ranking:'رتبه‌بندی جهان پس از آغاز بازی و با تصمیم‌های کشورهای هوش مصنوعی شکل می‌گیرد.',settings:'تنظیمات کامل صدا، کیفیت گرافیک و سرعت شبیه‌سازی پس از ورود به جهان بازی در دسترس است.',guide:'اقتصاد را توسعه بده، فناوری را ارتقا بده، با کشورها توافق کن و هر دور وضعیت رقبا را بررسی کن.',about:'WORLD DOMINION — RISE OF NATIONS\nساخته‌شده توسط طاها حصارکی\nTaha Hesaraki'};return copy[view]||'برای آغاز، یک کشور انتخاب کن.'}
 function renderSelectedCountry(){
 const el=$('#mapSide');if(!mapSelected||!state){el.classList.remove('show');return}
 const c=state.countries.find(x=>x.id===mapSelected);if(!c){el.classList.remove('show');return}
@@ -410,15 +410,12 @@ for(let y=0;y<=500;y+=50){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(1000,y);ctx
 const sea=ctx.createRadialGradient(500,240,40,500,240,560);sea.addColorStop(0,'rgba(39,81,91,.08)');sea.addColorStop(1,'rgba(2,9,15,.05)');ctx.fillStyle=sea;ctx.fillRect(0,0,1000,500);
 landShapes.forEach((poly,i)=>{ctx.beginPath();poly.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.shadowColor='rgba(0,0,0,.5)';ctx.shadowBlur=15;ctx.fillStyle=i%2?'#273a3b':'#304342';ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='rgba(152,176,145,.45)';ctx.lineWidth=1.3;ctx.stroke();ctx.strokeStyle='rgba(191,177,128,.11)';ctx.lineWidth=5;ctx.stroke()});
 const countries=state?state.countries:countrySeed;
+const landGroups=[['ca','us','mx'],['br','ar'],['uk','fr','de','it','es','nl'],['eg','ng','za'],['ru','tr','ir','sa','pk','in','cn','kr','jp','id'],['au'],[],[],[]];
+function clipCell(poly,site,others){let out=poly.map(p=>({x:p[0],y:p[1]}));for(const q of others){if(q.id===site.id)continue;const A=2*(q.x-site.x),B=2*(q.y-site.y),C=q.x*q.x+q.y*q.y-site.x*site.x-site.y*site.y;const input=out;out=[];if(!input.length)break;for(let i=0;i<input.length;i++){const a=input[i],b=input[(i+1)%input.length],fa=A*a.x+B*a.y-C,fb=A*b.x+B*b.y-C,ina=fa<=0,inb=fb<=0;if(ina&&inb)out.push(b);else if(ina&&!inb){const t=fa/(fa-fb);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t})}else if(!ina&&inb){const t=fa/(fa-fb);out.push({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});out.push(b)}}}return out}
+function rgbaColor(hex,a){const v=String(hex||'#9b9b9b').replace('#','');const n=parseInt(v.length===3?v.split('').map(x=>x+x).join(''):v,16);return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'}
+landGroups.forEach((ids,index)=>{const group=ids.map(id=>countries.find(c=>c.id===id)).filter(Boolean);if(!group.length)return;group.forEach(site=>{const cell=clipCell(landShapes[index],site,group);if(cell.length<3)return;const own=state&&site.id===state.countryId;ctx.beginPath();cell.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fillStyle=rgbaColor(own?'#d8b36b':site.accent,own?.25:.14);ctx.fill();ctx.strokeStyle=own?'rgba(245,207,137,.72)':'rgba(188,196,171,.36)';ctx.lineWidth=own?1.55:1.05;ctx.stroke()})});
 const points=countries.map(c=>({c,x:c.x,y:c.y}));
-points.forEach(p=>{
-const c=p.c,own=state&&c.id===state.countryId,rel=state?(state.relations[c.id]||0):0;
-const color=own?'#d9b36b':c.accent;
-const radius=own?27:18;
-const seed=hash(c.id);const r=rng(seed);
-ctx.beginPath();for(let j=0;j<9;j++){const a=j*Math.PI*2/9;const rr=radius*(.75+r()*.45);const xx=p.x+Math.cos(a)*rr,yy=p.y+Math.sin(a)*rr*.68;j?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.closePath();ctx.fillStyle=own?'rgba(216,179,107,.16)':'rgba(144,165,144,.08)';ctx.fill();ctx.strokeStyle=own?'rgba(236,199,131,.72)':'rgba(163,184,162,.23)';ctx.lineWidth=own?1.7:1;ctx.stroke();
-if(state&&state.alliances.includes(c.id)){ctx.beginPath();ctx.arc(p.x,p.y,25,0,Math.PI*2);ctx.strokeStyle='rgba(107,180,145,.45)';ctx.lineWidth=1;ctx.stroke()}
-});
+points.forEach(p=>{if(state&&state.alliances.includes(p.c.id)){ctx.beginPath();ctx.arc(p.x,p.y,18,0,Math.PI*2);ctx.strokeStyle='rgba(107,180,145,.45)';ctx.lineWidth=1;ctx.stroke()}});
 if(state){
 const me=points.find(p=>p.c.id===state.countryId);
 points.forEach(p=>{if(p.c.id===state.countryId)return;const rel=state.relations[p.c.id]||0;if(state.alliances.includes(p.c.id)){ctx.beginPath();ctx.moveTo(me.x,me.y);ctx.quadraticCurveTo((me.x+p.x)/2,(me.y+p.y)/2-25,p.x,p.y);ctx.strokeStyle='rgba(107,185,146,.24)';ctx.lineWidth=1.1;ctx.setLineDash([5,7]);ctx.stroke();ctx.setLineDash([])}});
