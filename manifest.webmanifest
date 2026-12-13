@@ -1,14 +1,15 @@
 {
-  "name": "WORLD WAR 4 — Global Strategy",
-  "short_name": "WORLD WAR 4",
-  "description": "An offline single-player world strategy game",
-  "start_url": "./",
-  "scope": "./",
+  "name": "AI CENTER | مرکز فناوری هوش مصنوعی",
+  "short_name": "AI CENTER",
+  "description": "پروژه تعاملی کار و فناوری پایه هشتم",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#07111a",
-  "theme_color": "#07111a",
+  "background_color": "#080d18",
+  "theme_color": "#080d18",
   "icons": [
-    { "src": "./assets/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {"src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
   ]
 }

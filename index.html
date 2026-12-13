@@ -1,41 +1,99 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111a">
-<meta name="description" content="WORLD WAR 4 — Offline global strategy campaign">
-<link rel="manifest" href="./manifest.webmanifest">
-<title>WORLD WAR 4</title>
-<style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#07111a;color:#f4f0e5;font-family:Tahoma,Arial,sans-serif}body{min-height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom);background:radial-gradient(ellipse at 50% 35%,#1d3c45 0,#0d202b 48%,#050b12 100%);overflow:hidden}main{width:min(420px,100%);text-align:center;animation:enter .8s ease both}.crest{width:82px;height:82px;margin:0 auto 22px;display:grid;place-items:center;border:1px solid #e9bd7380;border-radius:25px;background:linear-gradient(145deg,#334b46,#0d2530);color:#f8dca4;font:bold 24px Georgia,serif;box-shadow:0 0 0 9px #e9bd7310,0 0 48px #e9bd7330;animation:float 3s ease-in-out infinite}h1{font:900 clamp(27px,8vw,40px)/1.2 Georgia,serif;letter-spacing:2px;color:#f8dca4;margin:0;text-shadow:0 0 32px #e9bd7340;direction:ltr}p{font:12px/1.8 Tahoma,sans-serif;color:#b8c9c4;margin:12px 0 25px}.track{height:5px;border-radius:20px;overflow:hidden;background:#ffffff16;border:1px solid #dfe9df20}.track i{display:block;width:45%;height:100%;border-radius:20px;background:linear-gradient(90deg,#73d0d0,#e9bd73);box-shadow:0 0 17px #e9bd73aa;animation:load 1.2s ease-in-out infinite alternate}.status{font:9px/1.7 Tahoma,sans-serif;letter-spacing:2px;color:#9db1b5;margin-top:13px}#error{display:none;margin-top:18px;padding:12px;border:1px solid #e9bd7355;border-radius:12px;color:#f8dca4;font:11px/1.8 Tahoma,sans-serif}@keyframes load{from{transform:translateX(15%)}to{transform:translateX(110%)}}@keyframes float{50%{transform:translateY(-7px)}}@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="AI CENTER؛ مرکز فناوری هوش مصنوعی، ساخته طاها حصارکی از کلاس ۸.۵. آشنایی با کاربردها، آزمایشگاه تعاملی و ابزارهای هوشمند.">
+  <meta property="og:title" content="AI CENTER | آزمایشگاه فناوری هوش مصنوعی">
+  <meta property="og:description" content="یک تجربه تعاملی برای کشف دنیای هوش مصنوعی">
+  <meta property="og:type" content="website">
+  <title>AI CENTER | مرکز فناوری هوش مصنوعی</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
 </head>
-<body>
-<main>
-<div class="crest" aria-hidden="true">WW4</div>
-<h1>WORLD WAR 4</h1>
-<p>آماده‌سازی کارزار جهانی آفلاین</p>
-<div class="track" aria-hidden="true"><i></i></div>
-<div class="status" id="status" role="status" aria-live="polite">LOADING GAME DATA</div>
-<div id="error"></div>
-</main>
-<script>
-(async()=>{
- const status=document.getElementById('status'),error=document.getElementById('error');
- try{
-  if(typeof DecompressionStream==='undefined')throw new Error('مرورگر از قالب فشرده بازی پشتیبانی نمی‌کند؛ مرورگر را به‌روز کن.');
-  const paths=Array.from({length:10},(_,i)=>'./bundle/part-'+String(i).padStart(2,'0')+'.txt');
-  const chunks=await Promise.all(paths.map(async path=>{const r=await fetch(path);if(!r.ok)throw new Error('بخشی از داده‌های بازی در دسترس نیست؛ صفحه را دوباره بارگذاری کن.');return r.text()}));
-  const b64=chunks.join('');
-  if(b64.length!==27520)throw new Error('بسته بازی ناقص است.');
-  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
-  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  const html=await new Response(stream).text();
-  if(!html.includes('WORLD WAR 4')||!html.includes('id="startScreen"'))throw new Error('بسته بازی ناسازگار است.');
-  document.open();document.write(html);document.close();
- }catch(err){status.textContent='GAME DATA COULD NOT BE LOADED';error.textContent=err?.message||'خطای نامشخص';error.style.display='block';}
-})();
-</script>
+<body data-page="home">
+  <div class="intro-screen" id="introScreen" aria-label="صفحه ورود">
+    <div class="intro-grid"></div>
+    <div class="intro-orbit orbit-one"></div><div class="intro-orbit orbit-two"></div>
+    <div class="intro-content">
+      <div class="intro-kicker"><span class="pulse-dot"></span> TECHNOLOGY PROJECT · 2026</div>
+      <div class="intro-name">طاها حصارکی</div>
+      <div class="intro-class">کلاس <b>۸.۵</b><span></span> پروژه فناوری هشتم</div>
+      <div class="intro-rule"><i></i></div>
+      <div class="intro-title">A NEW PERSPECTIVE ON INTELLIGENCE</div>
+      <h1>مرکز فناوری هوش مصنوعی</h1>
+      <button class="btn btn-primary intro-enter" id="enterCenter">ورود به مرکز <span>←</span></button>
+      <div class="intro-foot"><span>AI CENTER</span><span>DESIGNED TO EXPLORE</span></div>
+    </div>
+    <div class="intro-index">01 <span>/</span> 06</div>
+  </div>
+
+  <div id="siteHeader"></div>
+  <main class="page-wrap home-page">
+    <section class="hero-section">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE INTELLIGENCE LAB <span class="eyebrow-live">● LIVE EXPERIENCE</span></div>
+        <h1>هوش مصنوعی،<br><em>فراتر از تصور.</em></h1>
+        <p class="hero-lead">از داده تا تصمیم؛ وارد دنیایی شو که ماشین‌ها یاد می‌گیرند، الگوها را پیدا می‌کنند و به حل مسئله کمک می‌کنند.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/pages/how-it-works.html">کشف دنیای AI <span>↗</span></a>
+          <a class="btn btn-ghost" href="/pages/lab.html"><span class="play-mark">▶</span> ورود به آزمایشگاه</a>
+        </div>
+        <div class="hero-meta"><span><i class="tiny-dot"></i> پروژه کار و فناوری پایه هشتم</span><span>تهیه‌کننده: طاها حصارکی</span></div>
+      </div>
+      <div class="hero-visual reveal" data-delay="120">
+        <div class="visual-frame">
+          <div class="visual-top"><span>NEURAL INTERFACE</span><span class="visual-status">SYSTEM READY <b>●</b></span></div>
+          <div class="visual-core">
+            <div class="core-ring ring-a"></div><div class="core-ring ring-b"></div><div class="core-ring ring-c"></div>
+            <div class="core-center"><span class="core-symbol">✳</span><small>AI</small></div>
+            <span class="node node-a"></span><span class="node node-b"></span><span class="node node-c"></span><span class="node node-d"></span>
+            <span class="orbit-label label-a">LEARN</span><span class="orbit-label label-b">ANALYZE</span><span class="orbit-label label-c">CREATE</span>
+          </div>
+          <div class="visual-bottom"><div><small>PROCESSING</small><strong>INTELLIGENCE ENGINE</strong></div><div class="wave-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="float-chip chip-top"><span class="chip-icon">⌁</span><span><b>یادگیری</b><small>از داده‌ها</small></span></div>
+        <div class="float-chip chip-bottom"><span class="chip-icon">◈</span><span><b>تحلیل</b><small>کشف الگوها</small></span></div>
+        <div class="hero-index">AI / 001</div>
+      </div>
+    </section>
+
+    <section class="signal-strip reveal">
+      <div class="signal-cell"><span class="signal-num">۰۱</span><div><b>درک</b><small>هوش مصنوعی چیست؟</small></div></div>
+      <div class="signal-cell"><span class="signal-num">۰۲</span><div><b>مشاهده</b><small>کاربرد در جهان واقعی</small></div></div>
+      <div class="signal-cell"><span class="signal-num">۰۳</span><div><b>آزمایش</b><small>ابزارهای تعاملی</small></div></div>
+      <div class="signal-cell"><span class="signal-num">۰۴</span><div><b>مسئولیت</b><small>استفاده هوشمندانه</small></div></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading reveal"><div><div class="eyebrow">EXPLORE THE CENTER / 01</div><h2>از کجا شروع کنیم؟</h2><p>هر بخش یک پنجره به دنیای فناوری هوشمند است.</p></div><span class="heading-mark">۰۱ — ۰۴</span></div>
+      <div class="module-grid">
+        <a class="module-card module-large reveal" href="/pages/applications.html"><div class="module-art art-city"><span class="art-orb"></span><i>⌘</i><b>AI<br>IN LIFE</b></div><div class="module-info"><span class="module-tag">01 / APPLICATIONS</span><h3>هوش مصنوعی در زندگی</h3><p>از بیمارستان و مدرسه تا کشاورزی و حمل‌ونقل؛ AI کجاها حضور دارد؟</p><span class="module-link">مشاهده کاربردها <b>↗</b></span></div></a>
+        <a class="module-card reveal" href="/pages/lab.html"><div class="module-art art-neural"><span class="neural-line"></span><span class="neural-nodes">•　•<br>　•　•<br>•　•</span><i>✳</i></div><div class="module-info"><span class="module-tag">02 / NEURAL LAB</span><h3>آزمایشگاه شبکه عصبی</h3><p>ورودی‌ها را تغییر بده و ببین یک شبکه ساده چطور خروجی می‌سازد.</p><span class="module-link">شروع آزمایش <b>↗</b></span></div></a>
+        <a class="module-card reveal" href="/pages/studio.html"><div class="module-art art-tools"><span class="tool-window"></span><span class="tool-cursor">✦</span><i>⌁</i></div><div class="module-info"><span class="module-tag">03 / DIGITAL STUDIO</span><h3>استودیوی ابزارها</h3><p>پرامپت بساز، متن را بررسی کن و داده‌های جدولی را تحلیل کن.</p><span class="module-link">ورود به استودیو <b>↗</b></span></div></a>
+        <a class="module-card reveal" href="/pages/responsible-ai.html"><div class="module-art art-shield"><span class="shield-shape">◇</span><i>✓</i></div><div class="module-info"><span class="module-tag">04 / RESPONSIBLE AI</span><h3>هوش مصنوعی مسئولانه</h3><p>حریم خصوصی، خطا، سوگیری و نقش تصمیم‌گیری انسان.</p><span class="module-link">شناخت مسئولیت‌ها <b>↗</b></span></div></a>
+      </div>
+    </section>
+
+    <section class="feature-band reveal">
+      <div class="feature-copy"><div class="eyebrow">A SIMPLE IDEA, A POWERFUL CHANGE</div><h2>هوش مصنوعی<br>قرار نیست جای انسان را بگیرد؛<br><em>می‌تواند توانایی او را بیشتر کند.</em></h2><p>فناوری زمانی ارزشمند است که مسئله‌ای واقعی را بهتر حل کند؛ با دقت، خلاقیت و نظارت انسان.</p><a class="text-link" href="/pages/how-it-works.html">بیشتر درباره سازوکار AI <span>←</span></a></div>
+      <div class="feature-diagram"><div class="diagram-circle circle-outer"></div><div class="diagram-circle circle-mid"></div><div class="diagram-circle circle-inner">AI</div><span class="diagram-caption cap-one">DATA</span><span class="diagram-caption cap-two">LEARNING</span><span class="diagram-caption cap-three">RESULT</span><span class="diagram-cross">+</span></div>
+    </section>
+
+    <section class="section-block compact-block">
+      <div class="section-heading reveal"><div><div class="eyebrow">QUICK ACCESS / 02</div><h2>ابزارهای آمادهٔ استفاده</h2><p>چند ابزار کاربردی که همین‌جا در مرورگر اجرا می‌شوند.</p></div><a class="text-link" href="/pages/studio.html">همه ابزارها <span>←</span></a></div>
+      <div class="quick-grid">
+        <a href="/pages/studio.html#prompt" class="quick-card reveal"><span class="quick-icon">⌘</span><b>سازنده پرامپت</b><small>تبدیل ایده به دستور دقیق</small><span class="quick-arrow">↗</span></a>
+        <a href="/pages/studio.html#text" class="quick-card reveal"><span class="quick-icon">Aa</span><b>تحلیل متن</b><small>آمار و بررسی نوشته</small><span class="quick-arrow">↗</span></a>
+        <a href="/pages/studio.html#data" class="quick-card reveal"><span class="quick-icon">▥</span><b>تحلیل داده</b><small>خواندن و خلاصه‌سازی CSV</small><span class="quick-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="closing-line reveal"><span class="closing-number">AI CENTER · 2026</span><p>کنجکاوی، اولین قدم هر کشف بزرگ است.</p><a href="/pages/how-it-works.html">شروع یادگیری <b>↗</b></a></section>
+  </main>
+  <div id="siteFooter"></div>
 </body>
 </html>
