@@ -32,7 +32,7 @@
       themeToggle.setAttribute('aria-label', theme === 'light' ? 'فعال‌کردن حالت تاریک' : 'فعال‌کردن حالت روشن');
     }
   };
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
   try { savedTheme = localStorage.getItem('ai-center-theme') || 'dark'; } catch (_) {}
   applyTheme(savedTheme);
   if (themeToggle) themeToggle.addEventListener('click', () => {
@@ -378,6 +378,29 @@
     const open = item.classList.toggle('open');
     button.setAttribute('aria-expanded', String(open));
   }));
+
+  // Subtle pointer parallax on the hero sculpture and editorial card highlights.
+  const heroVisual = $('.hero-visual');
+  if (heroVisual && window.matchMedia('(pointer:fine)').matches) {
+    heroVisual.addEventListener('pointermove', event => {
+      const rect = heroVisual.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width - .5;
+      const y = (event.clientY - rect.top) / rect.height - .5;
+      heroVisual.style.setProperty('--pointer-x', (x * 9).toFixed(2) + 'deg');
+      heroVisual.style.setProperty('--pointer-y', (y * -7).toFixed(2) + 'deg');
+    });
+    heroVisual.addEventListener('pointerleave', () => {
+      heroVisual.style.setProperty('--pointer-x', '0deg');
+      heroVisual.style.setProperty('--pointer-y', '0deg');
+    });
+  }
+  $('.module-card, .application-card, .principle-card, .quick-card, .catalog-card').forEach(card => {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', ((event.clientX - rect.left) / rect.width * 100).toFixed(1) + '%');
+      card.style.setProperty('--my', ((event.clientY - rect.top) / rect.height * 100).toFixed(1) + '%');
+    });
+  });
 
   // Register offline cache.
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
